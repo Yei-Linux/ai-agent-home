@@ -1,0 +1,22 @@
+# macOS
+.DS_Store
+
+# Dependencies and builds
+node_modules/
+dist/
+build/
+.next/
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# Logs and editor
+*.log
+.vscode/
+.idea/
+
+# Blender backups
+*.blend1
+*.blend2

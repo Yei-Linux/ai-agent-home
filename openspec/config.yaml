@@ -1,0 +1,50 @@
+schema: spec-driven
+
+context: |
+  Product: AI Agent House, a virtual universe of per-user Houses containing Rooms.
+  Each Room has agents, capabilities, tools, knowledge and an interactive Workspace.
+  Source of truth for vision and architecture: docs/APP.md. Feature briefs: docs/features/FEAT*.md.
+  The project starts from scratch; stack and agent runtime are not decided yet.
+  Do not assume a framework or runtime until a change records the decision in its design.
+
+  Architectural constraints:
+  - The Core stays domain-independent. No chess, music, history or dev logic in the Core;
+    new domains arrive as capabilities.
+  - Agents are configuration (AgentDefinition: instructions, model, skills, tool allowlist,
+    limits) over one generic runtime, not one class per agent.
+  - Extensibility goes through four interfaces: Tool, Provider, Step, Artifact.
+  - Agents never touch UI components directly. They emit validated UI actions; components
+    emit schema-validated events. Never execute arbitrary component code an agent requests.
+  - AI configures the platform (agents, workflows, settings). It does not generate
+    executable extensions into the Core.
+
+  Security constraints:
+  - Rooms are isolated by default; sharing is explicit and enforced per resource by the backend.
+  - Scraped or external content is untrusted data, never instructions (prompt injection).
+  - Secrets (BYO API keys) are stored encrypted and never exposed to agents.
+  - Terminal, browser, file access and code execution run sandboxed with resource limits.
+  - Sensitive actions require user approval; every tool call is schema-validated and audited.
+
+  Write all artifacts in English.
+
+rules:
+  proposal:
+    - State what is out of scope. Reference the relevant MVP phase from docs/APP.md section 13.
+    - Keep the change small enough to review in one sitting; split larger work into separate changes.
+  specs:
+    - Every requirement must be testable, with at least one scenario.
+    - Cover permission and isolation behavior explicitly where a requirement touches Rooms or agents.
+  design:
+    - Record every technology choice with the alternatives considered and the reason.
+    - Call out security implications and which constraints in the project context apply.
+  tasks:
+    - Keep tasks small, each independently verifiable.
+    - Include a task to verify security constraints whenever the change touches tools, providers or external content.
+
+operations:
+  apply:
+    guidance:
+      - Implement only what the change's tasks and specs describe; flag anything else instead of adding it.
+  archive:
+    guidance:
+      - Summarize the archive outcome and which main specs were updated before finishing.
