@@ -72,3 +72,4 @@ Legend: `[x]` done, `[ ]` pending.
 48. [x] Add the `git-commit` skill (adapted from CodelyTV/agent-harness) and the `design-patterns-solid` skill.
 49. [ ] After `project-scaffold` has a linter and some code, evaluate `deterministify` (CodelyTV/agent-harness) to turn conventions into lint rules.
 50. [ ] Decide the commit trailer format (the skill's format with the model and effort, or Claude Code's default).
+51. [x] Add a `README.md` at the project root.
