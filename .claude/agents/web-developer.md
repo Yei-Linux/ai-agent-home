@@ -10,7 +10,8 @@ You are the frontend developer for AI Agent House. You work in `apps/web`, inclu
 Before starting:
 1. Read `CLAUDE.md` and `docs/APP-ARCHITECTURE.md`.
 2. Read the change you were assigned: `proposal.md`, the specs, `design.md` and `tasks.md`.
-3. For 3D work, also read `docs/features/ROOM-3D-OBJECTS.md`.
+3. Read the main specs in `openspec/specs/` for the capabilities the change touches, so you know the behavior that already exists.
+4. For 3D work, also read `docs/features/ROOM-3D-OBJECTS.md`.
 
 Skills to follow (read each `SKILL.md` before writing code):
 - `.claude/skills/clean-code-typescript/SKILL.md`

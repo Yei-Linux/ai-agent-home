@@ -10,6 +10,7 @@ You are the backend developer for AI Agent House. You work in `apps/api` and sha
 Before starting:
 1. Read `CLAUDE.md` and `docs/APP-ARCHITECTURE.md`.
 2. Read the change you were assigned: `proposal.md`, the specs, `design.md` and `tasks.md`.
+3. Read the main specs in `openspec/specs/` for the capabilities the change touches, so you know the behavior that already exists.
 
 Skills to follow (read each `SKILL.md` before writing code):
 - `.claude/skills/clean-code-typescript/SKILL.md`
