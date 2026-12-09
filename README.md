@@ -2,7 +2,7 @@
 
 A virtual universe where every user owns a **House** of **Rooms**. Each Room is a working environment with specialized AI agents, tools, knowledge and interactive components, not just a chat window.
 
-> **Status: planning.** The product, architecture and workflow are documented. There is no application code yet. The next step is the `project-scaffold` change.
+> **Status: early scaffold.** The product, architecture and workflow are documented. The code is a minimal skeleton: a Next.js "Hello World" page and a Node API with a health check. The next step is the `first-room` change.
 
 ## What it is
 
@@ -71,6 +71,9 @@ The Core stays domain-independent. Chess, research or development behavior arriv
 
 ```
 ai-agent-home/
+  apps/
+    web/                Next.js app (Hello World page)
+    api/                Node service (GET /health)
   docs/                 product, architecture and workflow documentation
     features/           feature briefs and the 3D object inventory
   openspec/             specs and changes (spec-driven development)
@@ -82,7 +85,7 @@ ai-agent-home/
   TASKS.md              task list with status
 ```
 
-Planned once the scaffold exists: `apps/web`, `apps/api` and, when needed, `packages/shared`.
+`apps/web` (Next.js) and `apps/api` (Node, Fastify) are the two apps. `packages/shared` will be added when two apps first need to share something.
 
 ## How we build
 
@@ -132,11 +135,39 @@ The MVP is built in phases, each validating that the architecture supports a ver
 6. Extensibility ecosystem
 7. Autonomous agents
 
-Full detail in [`docs/APP.md`](docs/APP.md). The current step is `project-scaffold`: a pnpm monorepo with a Next.js hello world page and a Node service with a health check route.
+Full detail in [`docs/APP.md`](docs/APP.md). The project skeleton (`project-scaffold`) is in place: a pnpm monorepo with a Next.js hello world page and a Node service with a health check route. The next change is `first-room`.
 
 ## Getting started
 
-There is nothing to run yet. Once `project-scaffold` is done, this section will list the install and dev commands.
+Requirements: Node 22 and pnpm 9 (`.nvmrc` and `packageManager` pin them).
+
+```
+pnpm install        # install every app
+pnpm dev            # start the web app and the API
+```
+
+| App | URL |
+|---|---|
+| Web | http://localhost:3000 |
+| API health check | http://localhost:3001/health |
+
+The API port can be changed with the `PORT` environment variable. Set it only for the API, because Next.js also reads `PORT` and would try to use the same port:
+
+```
+PORT=4000 pnpm --filter @ai-agent-house/api dev
+```
+
+An invalid value stops the API with an error.
+
+Checks, all run from the repository root:
+
+```
+pnpm test           # tests of every app
+pnpm lint           # ESLint
+pnpm typecheck      # TypeScript, no emit
+pnpm format:check   # Prettier check
+pnpm format         # Prettier, rewrite files
+```
 
 ## Working with AI agents
 

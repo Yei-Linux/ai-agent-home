@@ -1,0 +1,14 @@
+# Generated and third-party
+node_modules/
+.next/
+dist/
+coverage/
+pnpm-lock.yaml
+next-env.d.ts
+
+# Not source code: documentation, specs, agent setup and binary assets
+assets/
+docs/
+openspec/
+.claude/
+*.md

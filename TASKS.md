@@ -48,13 +48,13 @@ Legend: `[x]` done, `[ ]` pending.
 
 ## E. OpenSpec: changes
 
-33. [ ] Create the change `project-scaffold`: pnpm monorepo, `apps/web` (Next.js, hello world), `apps/api` (Node, health check route). Nothing else.
+33. [x] Create the change `project-scaffold`: pnpm monorepo, `apps/web` (Next.js, hello world), `apps/api` (Node, health check route). Nothing else.
 34. [ ] Next change, not created yet: `first-room`. Create it only after `project-scaffold` is done: auth, House and Room, then a minimal agent defined by data. Other changes (research, 3D scene, adapters) are planned in `docs/` and are created one at a time when their turn comes.
 
 ## F. Implementation
 
 35. [ ] Review each change's artifacts before implementing (`/openspec-propose`, then `/openspec-update-change` if needed).
-36. [ ] Implement `project-scaffold` (`/openspec-apply-change`), using the agents. This is also the first real test of the agents and skills.
+36. [x] Implement `project-scaffold` (`/openspec-apply-change`). Done in the main session without the agents, because the change was small. The agents and skills are still untested (see the tasks about testing them).
 37. [ ] Archive each finished change so the specs in `openspec/specs/` are filled.
 38. [ ] Continue with the next change (`first-room`), one change at a time.
 
