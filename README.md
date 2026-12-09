@@ -119,6 +119,7 @@ Details: [`docs/AI-WORKFLOW.md`](docs/AI-WORKFLOW.md).
 | [`docs/APP.md`](docs/APP.md) | Product vision, domain model, capability catalog, MVP phases |
 | [`docs/APP-ARCHITECTURE.md`](docs/APP-ARCHITECTURE.md) | Technical decisions, alternatives, repo layout, open decisions |
 | [`docs/AI-WORKFLOW.md`](docs/AI-WORKFLOW.md) | How to work with AI agents, reusable as a template |
+| [`docs/AI-GUIDE.md`](docs/AI-GUIDE.md) | Short guide: commands, skills, agents and the OpenSpec flow per feature |
 | [`docs/features/FEAT1-room-content-research.md`](docs/features/FEAT1-room-content-research.md) | First feature: research with search, scraping and an LLM |
 | [`docs/features/ROOM-3D-OBJECTS.md`](docs/features/ROOM-3D-OBJECTS.md) | 3D object inventory, generation prompts and color palette |
 | [`TASKS.md`](TASKS.md) | Current tasks and status |
