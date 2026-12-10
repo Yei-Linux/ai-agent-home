@@ -50,6 +50,7 @@ In OpenSpec terms: `/openspec-explore`, `/openspec-propose`, review, `/openspec-
 ## 4. Practices that pay off
 
 - **Small, reviewable changes.** "Build the whole app" fails. "Add a health check" works. Keep each change small enough to review in one sitting.
+- **Slice big features.** Split a large feature into slices, each with its own brief and its own change. Write the brief of the next slice only after the previous one is archived. See `AI-GUIDE.md`.
 - **A checkable definition of done.** An agent that can run a test to see if it worked does much better than one that only believes it worked.
 - **Review.** AI writes fast but does not replace verification. Use a reviewer, a human, or both.
 - **Write the why, not only the what.** "We use pnpm workspaces" does not say if it is a whim or a decision. The reason, in `design.md`, protects it from being undone later.

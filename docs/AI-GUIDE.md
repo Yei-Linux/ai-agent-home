@@ -75,6 +75,25 @@ Once the change exists, its `proposal.md` and `design.md` are the source of trut
 
 Exception: a very small change can skip the brief. Give a name and its scope straight in the command.
 
+### Big features: slices
+
+A big feature is not one change. Split it into slices, each with its own short brief and its own change.
+
+```
+docs/features/
+  FEAT1-room-content-research.md    general document: vision, shared design, plan of slices
+  FEAT1-1-search-run.md             brief of slice 1  ->  one change
+  FEAT1-2-scrape-extract.md         brief of slice 2  ->  one change
+```
+
+- **General document:** holds the whole picture and the shared decisions. It lists the slices as a plan, without detail. Slices do not repeat it, they point to it.
+- **Slice brief:** uses the brief template above. One brief becomes one change: `/openspec-propose docs/features/FEAT1-1-search-run.md`.
+- **First slice:** the smallest thing that works from end to end.
+- **One at a time:** write the brief of the next slice only after the previous one is archived. Briefs written too early go stale.
+- **Why:** each slice is reviewable in one sitting, leaves working software, and grows `openspec/specs/` gradually.
+
+A feature can depend on another. Build the dependency first: `FEAT1` (research) needs `first-room`.
+
 ### Which kind of change
 
 | Change | Needs a spec change? |
