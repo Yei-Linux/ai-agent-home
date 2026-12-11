@@ -61,7 +61,7 @@ Legend: `[x]` done, `[ ]` pending.
 ## G. Project setup
 
 39. [x] Initialize a git repository (the project is not under version control yet).
-40. [x] Decided how to store large binaries: originals in `assets/` use Git LFS (`.gitattributes` and `git lfs install --local` are set up), optimized models go in `apps/web/public/models/` and are committed normally.
+40. [x] Decided how to store large binaries: the originals in `assets/models/` and any `.blend` stay local and are git-ignored. Only the optimized models in `apps/web/public/models/` are committed. (Git LFS was considered and dropped.)
 41. [x] Add a `CLAUDE.md` with project conventions (`/init`).
 42. [x] Write `docs/APP-ARCHITECTURE.md` and `docs/AI-WORKFLOW.md`, and create the base agents in `.claude/agents/`.
 43. [ ] Verify the agent definitions work in Claude Code (they were written without running them).
@@ -78,6 +78,6 @@ Legend: `[x]` done, `[ ]` pending.
 54. [ ] Decide whether to enable the React Compiler (stable; needs `babel-plugin-react-compiler` and `reactCompiler: true` in `next.config.ts`). Recommended once the web app has real components.
 55. [ ] Decide the caching strategy: Cache Components (`use cache`, `cacheComponents`) or the default dynamic behavior. Decide it in the first change that fetches data.
 56. [x] Refine the `clean-code-typescript`, `security-baseline` and `testing-practices` skills so they complement the Node and Next.js skills (language-level rules, auth and web security, tests per layer).
-57. [ ] Add `assets/` to git (LFS is set up). Run `git add assets`, confirm the `.glb` files appear in `git lfs ls-files`, then push. Check the GitHub LFS storage and bandwidth quota first.
+57. [ ] Back up the 3D originals and the `.blend` files outside git (cloud drive or external disk), because git ignores them. The Blender sources are the hard ones to recreate.
 58. [ ] Write the asset build script (normalize size and origin, optimize, write to `apps/web/public/models/`) and a `pnpm assets:build` command. The tool is a decision for its change (proposed: glTF Transform).
 59. [x] Expand the `r3f-3d-scene` skill (structure, room layout, characters and animation, interaction, performance) and create the `3d-asset-pipeline` skill (normalization, optimization, manifest, Blender character rules).

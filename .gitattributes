@@ -1,4 +1,0 @@
-# Large binary originals are stored with Git LFS.
-# Optimized models served by the web app live in apps/web/public/models and are committed normally.
-assets/**/*.glb filter=lfs diff=lfs merge=lfs -text
-assets/**/*.blend filter=lfs diff=lfs merge=lfs -text

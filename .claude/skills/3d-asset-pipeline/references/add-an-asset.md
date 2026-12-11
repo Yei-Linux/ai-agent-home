@@ -66,6 +66,6 @@ Load it by its manifest id in the scene and look at it next to the other objects
 
 ## 7. Commit
 
-- The original goes through Git LFS. Run `git lfs ls-files` and confirm it is listed.
-- The optimized file in `public/models/` and the manifest are committed normally.
+- The original is git-ignored and stays on your machine. Back it up outside git.
+- Only the optimized file in `public/models/` and the manifest are committed.
 - Use the `git-commit` skill, and commit the manifest change and the model together.

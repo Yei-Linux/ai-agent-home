@@ -14,7 +14,7 @@ Read these when they apply:
 ## The flow
 
 ```
-assets/models/*.glb                 originals (Artlist, Blender). Git LFS. Never edited.
+assets/models/*.glb                 originals (Artlist, Blender). Local only, git-ignored. Never edited.
         |
         |  normalize and optimize   (a command, no AI, reads the manifest)
         v
@@ -35,7 +35,7 @@ the scene loads them by manifest id
 
 | Path | Holds |
 |---|---|
-| `assets/models/<group>/` | Originals, in groups such as `structure`, `work-area`, `lounge-area`, `decor`, `characters`. Tracked with Git LFS |
+| `assets/models/<group>/` | Originals, in groups such as `structure`, `work-area`, `lounge-area`, `decor`, `characters`. Local only, ignored by git, so back them up |
 | `apps/web/public/models/` | Optimized models, served by Next.js |
 | `apps/web/features/room-scene/assets/manifest.json` | The manifest, read by the command and by the app |
 
@@ -128,4 +128,4 @@ Do not choose these, and do not add a dependency, without the change's `design.m
 - Does it sit on the floor with its front facing `+Z`?
 - Are the anchors, screen mesh and clips named as agreed, with no dots or spaces?
 - Is it within the size budget?
-- Were the originals committed through Git LFS (check `git lfs ls-files`)?
+- Are the originals backed up outside git (they are git-ignored)?
