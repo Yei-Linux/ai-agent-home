@@ -56,6 +56,7 @@ Skills to name, by type of work:
 | API | `clean-code-typescript`, `design-patterns-solid`, `node-api-practices`, `security-baseline` |
 | Web | `clean-code-typescript`, `design-patterns-solid`, `nextjs-react-practices`, `security-baseline` |
 | 3D scene | `r3f-3d-scene`, plus the web ones |
+| 3D models (Artlist, Blender) | `3d-asset-pipeline` |
 | Tests | `testing-practices` |
 
 Naming the skills puts them in `design.md` and the tasks, so whoever implements the change reads them.
@@ -129,7 +130,7 @@ openspec validate <name> --strict          # check a change
 Skills are instructions Claude loads when they apply. Project skills are in `.claude/skills/`.
 
 - **Workflow skills** (`/openspec-*`, `git-commit`): you invoke them. Use them as shown above.
-- **Practice skills** (`clean-code-typescript`, `design-patterns-solid`, `node-api-practices`, `nextjs-react-practices`, `r3f-3d-scene`, `testing-practices`, `security-baseline`): Claude can load them on its own from their descriptions, but this is not guaranteed. To make sure, name them in the propose (see above) or ask for one directly. The agents are told which ones to read.
+- **Practice skills** (`clean-code-typescript`, `design-patterns-solid`, `node-api-practices`, `nextjs-react-practices`, `r3f-3d-scene`, `3d-asset-pipeline`, `testing-practices`, `security-baseline`): Claude can load them on its own from their descriptions, but this is not guaranteed. To make sure, name them in the propose (see above) or ask for one directly. The agents are told which ones to read.
 - To add one, create `.claude/skills/<name>/SKILL.md` with a precise `description`. Put the most important rules first.
 
 ## Agents

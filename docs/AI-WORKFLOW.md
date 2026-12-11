@@ -113,7 +113,8 @@ Skills live in `.claude/skills/`. Each agent's prompt tells it which ones to rea
 | `design-patterns-solid` | SOLID, design patterns used here, architecture, code smells | api, web, reviewer |
 | `node-api-practices` | Layers, validation, reliability, jobs, data | api, reviewer |
 | `nextjs-react-practices` | Server and client components, state, accessibility | web, reviewer |
-| `r3f-3d-scene` | 3D scene, GLB assets, characters, performance | web |
+| `r3f-3d-scene` | 3D scene, room layout, characters and animation, performance | web |
+| `3d-asset-pipeline` | Preparing models from Artlist and Blender: normalize, optimize, manifest | web |
 | `testing-practices` | Tests mapped to spec scenarios, deterministic tests | tester |
 | `security-baseline` | Validation, authorization, secrets, untrusted content, SSRF | all |
 | `git-commit` | Conventional Commits, one logical change per commit, only on request | main session |

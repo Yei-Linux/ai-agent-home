@@ -61,7 +61,7 @@ Legend: `[x]` done, `[ ]` pending.
 ## G. Project setup
 
 39. [x] Initialize a git repository (the project is not under version control yet).
-40. [ ] `.gitignore` is done. Still decide how to store large binary assets (Git LFS or outside the repo).
+40. [x] Decided how to store large binaries: originals in `assets/` use Git LFS (`.gitattributes` and `git lfs install --local` are set up), optimized models go in `apps/web/public/models/` and are committed normally.
 41. [x] Add a `CLAUDE.md` with project conventions (`/init`).
 42. [x] Write `docs/APP-ARCHITECTURE.md` and `docs/AI-WORKFLOW.md`, and create the base agents in `.claude/agents/`.
 43. [ ] Verify the agent definitions work in Claude Code (they were written without running them).
@@ -70,6 +70,14 @@ Legend: `[x]` done, `[ ]` pending.
 46. [x] Create the project skills in `.claude/skills/` and connect them to the agents.
 47. [ ] Test each skill and agent on a real task and adjust them (they were written without running them).
 48. [x] Add the `git-commit` skill (adapted from CodelyTV/agent-harness) and the `design-patterns-solid` skill.
-49. [ ] After `project-scaffold` has a linter and some code, evaluate `deterministify` (CodelyTV/agent-harness) to turn conventions into lint rules.
+49. [ ] Later, once there is more code: evaluate `deterministify` (CodelyTV/agent-harness) to turn conventions into automatic lint rules. First candidates from `node-api-practices`: a service must not import Fastify, and a module must not import another module's internal files (only its `index.ts`).
 50. [ ] Decide the commit trailer format (the skill's format with the model and effort, or Claude Code's default).
 51. [x] Add a `README.md` at the project root.
+52. [x] Improve the `node-api-practices` skill: module structure, what each file holds, example module, error contract and API conventions.
+53. [x] Review the improved `nextjs-react-practices` skill (draft written: feature-based structure, what each file holds, example feature) and adjust it.
+54. [ ] Decide whether to enable the React Compiler (stable; needs `babel-plugin-react-compiler` and `reactCompiler: true` in `next.config.ts`). Recommended once the web app has real components.
+55. [ ] Decide the caching strategy: Cache Components (`use cache`, `cacheComponents`) or the default dynamic behavior. Decide it in the first change that fetches data.
+56. [x] Refine the `clean-code-typescript`, `security-baseline` and `testing-practices` skills so they complement the Node and Next.js skills (language-level rules, auth and web security, tests per layer).
+57. [ ] Add `assets/` to git (LFS is set up). Run `git add assets`, confirm the `.glb` files appear in `git lfs ls-files`, then push. Check the GitHub LFS storage and bandwidth quota first.
+58. [ ] Write the asset build script (normalize size and origin, optimize, write to `apps/web/public/models/`) and a `pnpm assets:build` command. The tool is a decision for its change (proposed: glTF Transform).
+59. [x] Expand the `r3f-3d-scene` skill (structure, room layout, characters and animation, interaction, performance) and create the `3d-asset-pipeline` skill (normalization, optimization, manifest, Blender character rules).
