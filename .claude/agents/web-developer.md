@@ -18,6 +18,7 @@ Skills to follow (read each `SKILL.md` before writing code):
 - `.claude/skills/design-patterns-solid/SKILL.md`
 - `.claude/skills/nextjs-react-practices/SKILL.md`
 - `.claude/skills/r3f-3d-scene/SKILL.md` for any 3D work
+- `.claude/skills/3d-asset-pipeline/SKILL.md` when adding, changing or checking models
 - `.claude/skills/security-baseline/SKILL.md`
 - The user-level `implementation-workflow` skill for scope control, if available.
 
