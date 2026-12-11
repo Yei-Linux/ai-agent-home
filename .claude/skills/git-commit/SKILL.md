@@ -22,7 +22,7 @@ Create a single commit that follows [`references/commit-messages.md`](references
 
 - Stage specific files by name. Do not use `git add -A` blindly.
 - One logical change per commit. If the changes are unrelated, say so and propose splitting them.
-- Do not commit secrets, `.env` files, or large uncompressed binary assets. Warn the user instead.
+- Do not commit secrets, `.env` files, or large binary files that are not tracked by Git LFS. Warn the user instead. Originals under `assets/` are tracked by LFS and are fine, but check with `git lfs ls-files` that they went through LFS.
 - Write the message in English.
 - If the work belongs to an OpenSpec change, mention its name in the body.
 

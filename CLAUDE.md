@@ -48,6 +48,6 @@ The full list is in `openspec/config.yaml`.
 
 - Format is GLB. Real-world scale in meters, origin at the base, +Y up, front facing +Z.
 - Artlist output arrives unnormalized (longest side is 1, origin at center). Normalize it before use.
-- Compress GLB files before committing. Do not commit large uncompressed assets.
+- Originals (`assets/`, including `.glb` and `.blend`) are tracked with Git LFS and are never edited. The optimized models the web app serves go in `apps/web/public/models/` and are committed normally.
 - Characters share one armature so animations work for all of them.
 - The 3D scene is presentation only. Product state must not depend on it, and a 2D fallback must remain possible.
