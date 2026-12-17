@@ -111,7 +111,7 @@ The build command prints each model's size and triangle count, and fails when a 
 
 ## The build command
 
-`pnpm assets:build` is planned (see `TASKS.md`). It reads the manifest, and for each model normalizes, optimizes, writes the file to `public/models/`, validates the anchors and clips, and prints a summary. It runs offline and is safe to run again. Until it exists, follow the manual steps in `references/add-an-asset.md`.
+`pnpm assets:build` is planned (see `docs/ROADMAP.md`). It reads the manifest, and for each model normalizes, optimizes, writes the file to `public/models/`, validates the anchors and clips, and prints a summary. It runs offline and is safe to run again. Until it exists, follow the manual steps in `references/add-an-asset.md`.
 
 ## Decisions you do not make alone
 

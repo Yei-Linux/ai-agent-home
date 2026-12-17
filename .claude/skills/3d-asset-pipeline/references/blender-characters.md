@@ -11,7 +11,7 @@ The base models are in `assets/models/characters/`. They are small (about 700 tr
 - The eyes sit flush with the face and can flicker.
 - The model has Greek-themed parts (laurel, sandals, gold belt) that do not match the office design.
 
-The tasks that fix these are in `TASKS.md`.
+The tasks that fix these are in `docs/ROADMAP.md`.
 
 ## Where this fits
 
@@ -26,7 +26,7 @@ Blender work (scripts in tools/blender/)
 
 - It does not depend on the web code. It can be done at any time, in parallel with development.
 - The scene does not wait for it. The first 3D change can show the current static characters, and the animated ones replace them later, because the names, clips and skeleton are already fixed here.
-- It is tracked in `TASKS.md` (tasks 25 to 31). It changes no product behavior, so it does not need an OpenSpec change.
+- It is tracked in `docs/ROADMAP.md` (tasks 11 to 17). It changes no product behavior, so it does not need an OpenSpec change.
 
 ## Skeleton
 
@@ -78,7 +78,7 @@ Clip names: `sit_typing`, `sit_idle`, `talk`, `stand_present`, `stand_idle`.
 
 ## Scripts
 
-The Blender Python scripts for fixing the characters (pivots, hierarchy, the shared skeleton) and for generating the base animations are planned in `TASKS.md`. They live in `tools/blender/` and run without opening the interface:
+The Blender Python scripts for fixing the characters (pivots, hierarchy, the shared skeleton) and for generating the base animations are planned in `docs/ROADMAP.md`. They live in `tools/blender/` and run without opening the interface:
 
 ```
 blender --background character.blend --python tools/blender/script.py

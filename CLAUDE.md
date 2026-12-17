@@ -17,7 +17,8 @@ The project is at the planning stage: no application code, stack or agent runtim
 - `docs/features/FEAT*.md`: feature briefs.
 - `docs/features/ROOM-3D-OBJECTS.md`: 3D object inventory, Artlist prompts and color palette.
 - `openspec/config.yaml`: architecture and security constraints for every change.
-- `TASKS.md`: task list with status. Update it when a task is done.
+- `TASKS.md`: the board (To do, In progress, Done). Update it when a task changes state.
+- `docs/ROADMAP.md`: the long-term plan and the full list of tasks.
 
 ## Workflow (spec-driven)
 
