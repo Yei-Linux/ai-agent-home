@@ -120,7 +120,8 @@ Details: [`docs/AI-WORKFLOW.md`](docs/AI-WORKFLOW.md).
 | [`docs/APP-ARCHITECTURE.md`](docs/APP-ARCHITECTURE.md) | Technical decisions, alternatives, repo layout, open decisions |
 | [`docs/AI-WORKFLOW.md`](docs/AI-WORKFLOW.md) | How to work with AI agents, reusable as a template |
 | [`docs/AI-GUIDE.md`](docs/AI-GUIDE.md) | Short guide: commands, skills, agents and the OpenSpec flow per feature |
-| [`docs/features/FEAT1-room-content-research.md`](docs/features/FEAT1-room-content-research.md) | First feature: research with search, scraping and an LLM |
+| [`docs/features/FEAT1-first-room.md`](docs/features/FEAT1-first-room.md) | First feature: the YouTube room with three agents, in 2D and in 3D, and the plan of slices |
+| [`docs/features/FEAT2-room-content-research.md`](docs/features/FEAT2-room-content-research.md) | Second feature: the research capability, with search, scraping and an LLM |
 | [`docs/features/ROOM-3D-OBJECTS.md`](docs/features/ROOM-3D-OBJECTS.md) | 3D object inventory, generation prompts and color palette |
 | [`TASKS.md`](TASKS.md) | The board: what is to do, in progress and done |
 | [`docs/ROADMAP.md`](docs/ROADMAP.md) | The long-term plan and the full task list |

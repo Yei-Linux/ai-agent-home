@@ -14,10 +14,9 @@ The setup is complete: documentation, OpenSpec, skills, agents and a working sca
 
 The main path. Each step needs the one before it.
 
-Order: 1, then 2 (which settles 4), then 3, then 5. Tasks 1, 2 and 3 are already on the board.
+Order: 3 (change `room-with-agents`), then 28 (change `room-3d-scene`, which needs 19, 20, 38 and the models noted in 36), then 5. Tasks 3 and 36 are already on the board.
 
-4. [ ] Decide the open technical items: authentication, database and data access layer, storage, hosting. Settled inside the `first-room` brief (task 2). The API framework is already decided (Fastify). · Difficulty: Medium
-5. [ ] After `first-room`, adapt `docs/features/FEAT1-room-content-research.md` into slices and write the brief of slice 1 (a search from start to finish: a topic, one provider, a list of sources). · Difficulty: Medium
+5. [ ] After slice 1 of `docs/features/FEAT1-first-room.md`, write the brief of slice 2 (agents working together), which brings in the research capability of `docs/features/FEAT2-room-content-research.md`, and adapt FEAT2 into slices. · Difficulty: Medium
 
 Decisions that wait for their moment. Do not decide them early.
 
@@ -42,32 +41,34 @@ Independent from app development, so it can be done at any time. See `.claude/sk
 
 ## Lane C: the 3D scene (later)
 
-The product works without 3D first. Do this lane after `first-room` is moving, in this order.
+The 3D room is the second change of slice 1 of `docs/features/FEAT1-first-room.md`. It starts after change `room-with-agents` is built. The art tasks can be done earlier, in parallel.
 
 Tasks 24 to 27 are results of the build script (task 23). Check them after running it.
 
 19. [ ] Decide the 3D approach: fixed camera vs free exploration, and the 2D fallback. · Difficulty: Small
 20. [ ] Decide how the 3D scene connects to the Workspace (screen surfaces showing registered UI components). · Difficulty: Medium
+38. [ ] Decide how to seat the static characters: A (standing), B (seated by code, proposed) or C (fix them in Blender first). · Difficulty: Small
 21. [ ] Generate or provide the remaining objects: floor texture, city skyline image, and any missing items. · Difficulty: Small
 22. [ ] Regenerate objects that came out wrong and check each against the design (desk needs two legs and rounded edges). · Difficulty: Medium
-23. [ ] Write the asset build script (normalize size and origin, optimize, write to `apps/web/public/models/`) and a `pnpm assets:build` command. The tool is a decision for its change (proposed: glTF Transform). · Difficulty: Medium
+23. [ ] Write the asset build script (normalize size and origin, optimize, write to `apps/web/public/models/`) and a `pnpm assets:build` command. It is the first part of the change `room-3d-scene`. The tool is a decision for that change (proposed: glTF Transform). · Difficulty: Medium
 24. [ ] Normalize every object GLB: real-world scale in meters, origin at the base, correct orientation. · Difficulty: Small
 25. [ ] Reduce `arched-window.glb` (43 MB, about 20 times larger than the others). · Difficulty: Small
 26. [ ] Compress all GLB files (Draco or meshopt, lighter textures) and set a size budget. · Difficulty: Small
 27. [ ] Add named anchor nodes to seats and screens, and a named screen mesh to the monitors and wall display. · Difficulty: Medium
-28. [ ] Create the change `room-3d-scene` (needs `first-room`, the decisions 19 and 20, and the optimized models from task 23). · Difficulty: High
+28. [ ] Create and build the change `room-3d-scene` (change 1B of FEAT1) from its section in `docs/features/FEAT1-first-room.md`. It needs change `room-with-agents`, the decisions 19, 20 and 38, the models noted in task 36, and the build script (23). · Difficulty: High
 
 ## Lane D: project housekeeping
 
 Do these when convenient. Tasks 31 and 32 happen naturally during `first-room`.
 
-29. [ ] Apply the pending updates from section 9 of `docs/features/FEAT1-room-content-research.md` to `docs/APP.md` (it still refers to `use-cases.md`, which no longer exists). · Difficulty: Small
+29. [ ] Apply the pending updates from section 9 of `docs/features/FEAT2-room-content-research.md` to `docs/APP.md` (it still refers to `use-cases.md`, which no longer exists). · Difficulty: Small
 30. [ ] Decide the language of OpenSpec artifacts (currently English) and confirm it in `config.yaml`. · Difficulty: Small
 31. [ ] Verify the agent definitions work in Claude Code. Do it together with task 32. · Difficulty: Small
 32. [ ] Test each skill and agent on a real task and adjust them (they were written without running them). · Difficulty: Medium
 33. [ ] Turn this project into a reusable template repository (see section 9 of `docs/AI-WORKFLOW.md`). · Difficulty: Medium
 34. [ ] Later, once there is more code: evaluate `deterministify` (CodelyTV/agent-harness) to turn conventions into automatic lint rules. First candidates from `node-api-practices`: a service must not import Fastify, and a module must not import another module's internal files (only its `index.ts`). · Difficulty: Medium
 35. [ ] Decide the commit trailer format (the skill's format with the model and effort, or Claude Code's default). · Difficulty: Small
+37. [ ] Update `docs/features/FEAT2-room-content-research.md` and section 8.5 of `docs/APP.md` with the YouTube room: media generation and video editing are later slices, and the voice is still undecided. Do it together with task 29. · Difficulty: Small
 
 ## Routine for every change
 
@@ -78,14 +79,14 @@ brief (if big) -> /openspec-propose -> review -> decide agents -> /openspec-appl
   -> verify -> /openspec-archive-change -> commit -> update the board (TASKS.md)
 ```
 
-## Done (25)
+## Done (26)
 
 <details>
 <summary>Show the completed tasks</summary>
 
 - [x] Write the product vision and architecture (`docs/APP.md`).
 - [x] Fix the Markdown formatting of `docs/APP.md` (headings, tables, code blocks).
-- [x] Write the first feature brief, Content Research (`docs/features/FEAT1-room-content-research.md`).
+- [x] Write the first feature brief, Content Research (`docs/features/FEAT2-room-content-research.md`).
 - [x] Initialize OpenSpec in the project (`openspec/`).
 - [x] Fill `openspec/config.yaml` with project context and rules.
 - [x] Choose the agent runtime. Decided: Vercel AI SDK with a thin custom runtime (Step, Tool, Provider, Artifact). Multi-provider with BYO keys.
@@ -108,5 +109,6 @@ brief (if big) -> /openspec-propose -> review -> decide agents -> /openspec-appl
 - [x] Review the improved `nextjs-react-practices` skill (draft written: feature-based structure, what each file holds, example feature) and adjust it.
 - [x] Refine the `clean-code-typescript`, `security-baseline` and `testing-practices` skills so they complement the Node and Next.js skills (language-level rules, auth and web security, tests per layer).
 - [x] Expand the `r3f-3d-scene` skill (structure, room layout, characters and animation, interaction, performance) and create the `3d-asset-pipeline` skill (normalization, optimization, manifest, Blender character rules).
+- [x] Decide the open technical items of the first room: authentication and hosting are deferred (accounts are a later slice and everything runs locally), and the data access layer and migrations are settled in the design of change `room-with-agents`. See `docs/features/FEAT1-first-room.md`.
 
 </details>

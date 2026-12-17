@@ -26,7 +26,7 @@ Then update `TASKS.md`.
 The command only gives the path of the brief:
 
 ```
-/openspec-propose docs/features/FEAT2-first-room.md
+/openspec-propose docs/features/FEAT1-first-room.md
 ```
 
 Everything else is in the brief: scope, skills to follow and the change name. If the change gets a name you do not like, add the name you want after the path.
@@ -82,18 +82,18 @@ A big feature is not one change. Split it into slices, each with its own short b
 
 ```
 docs/features/
-  FEAT1-room-content-research.md    general document: vision, shared design, plan of slices
-  FEAT1-1-search-run.md             brief of slice 1  ->  one change
-  FEAT1-2-scrape-extract.md         brief of slice 2  ->  one change
+  FEAT2-room-content-research.md    general document: vision, shared design, plan of slices
+  FEAT2-1-search-run.md             brief of slice 1  ->  one change
+  FEAT2-2-scrape-extract.md         brief of slice 2  ->  one change
 ```
 
 - **General document:** holds the whole picture and the shared decisions. It lists the slices as a plan, without detail. Slices do not repeat it, they point to it.
-- **Slice brief:** uses the brief template above. One brief becomes one change: `/openspec-propose docs/features/FEAT1-1-search-run.md`.
+- **Slice brief:** uses the brief template above. One brief becomes one change: `/openspec-propose docs/features/FEAT2-1-search-run.md`.
 - **First slice:** the smallest thing that works from end to end.
 - **One at a time:** write the brief of the next slice only after the previous one is archived. Briefs written too early go stale.
 - **Why:** each slice is reviewable in one sitting, leaves working software, and grows `openspec/specs/` gradually.
 
-A feature can depend on another. Build the dependency first: `FEAT1` (research) needs `first-room`.
+A feature can depend on another. Build the dependency first: `FEAT2` (research) needs `FEAT1` (the first room).
 
 ### Which kind of change
 
@@ -157,7 +157,7 @@ Examples in this project:
 |---|---|
 | `first-room`: API and screens, once the routes are defined in the specs | `api-developer` and `web-developer` in parallel |
 | Auth or permissions (room isolation) | `code-reviewer` before archiving |
-| Research pipeline (`FEAT1`) | `tester` with fake providers, and `code-reviewer` |
+| Research pipeline (`FEAT2`) | `tester` with fake providers, and `code-reviewer` |
 | Small changes: `/api` prefix, env variables, a fix, a folder refactor | Main session with skills |
 | Tasks that depend on each other (schema, then endpoints, then screen) | Main session |
 | One area only, such as the 3D scene | One agent or the main session |

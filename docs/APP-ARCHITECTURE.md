@@ -9,7 +9,7 @@ This document records the **technical** decisions and the structure of the syste
 | Area | Decision | Why |
 |---|---|---|
 | Language | TypeScript everywhere | One language across web and backend. Contracts (schemas for UI components, events and actions) are written once and shared. |
-| Agent runtime | Vercel AI SDK plus a thin custom runtime | Multi-provider by design. Fits the Step, Tool, Provider and Artifact model from `features/FEAT1-room-content-research.md`. |
+| Agent runtime | Vercel AI SDK plus a thin custom runtime | Multi-provider by design. Fits the Step, Tool, Provider and Artifact model from `features/FEAT2-room-content-research.md`. |
 | Model providers | Multi-provider, users bring their own keys | No lock-in. Switching a provider is a configuration change. |
 | Web | Next.js, React Three Fiber for the 3D scene | React stack, one place for UI and 3D. |
 | Backend | A separate Node service | Deep research and background agents run for minutes. A normal long-running process avoids serverless time limits. |
@@ -79,7 +79,7 @@ ai-agent-home/
 
 ## 4. Agent runtime
 
-Agents are configuration over one generic runtime. The four interfaces from `features/FEAT1-room-content-research.md`:
+Agents are configuration over one generic runtime. The four interfaces from `features/FEAT2-room-content-research.md`:
 
 - **Tool**: an action with input and output schemas.
 - **Provider**: a swappable implementation of a tool kind (for example search or scrape).

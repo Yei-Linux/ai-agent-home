@@ -1,4 +1,4 @@
-# Feature 1: Content Creation Room — Research
+# Feature 2: Content Creation Room — Research
 
 Status: Planning (no implementation yet)
 Scope: Research only. Video editing and voice are **out of scope** (done manually by the user).
