@@ -73,7 +73,7 @@ The Core stays domain-independent. Chess, research or development behavior arriv
 ai-agent-home/
   apps/
     web/                Next.js app (Hello World page)
-    api/                Node service (GET /health)
+    api/                Node service (GET /api/health)
   docs/                 product, architecture and workflow documentation
     features/           feature briefs and the 3D object inventory
   openspec/             specs and changes (spec-driven development)
@@ -150,15 +150,28 @@ pnpm dev            # start the web app and the API
 | App | URL |
 |---|---|
 | Web | http://localhost:3000 |
-| API health check | http://localhost:3001/health |
+| API health check | http://localhost:3001/api/health |
 
-The API port can be changed with the `PORT` environment variable. Set it only for the API, because Next.js also reads `PORT` and would try to use the same port:
+### Settings
+
+Each app reads its own optional settings file. Copy the example next to it to change a value:
+
+| App | Settings file (ignored by git) | Example (committed) | Setting | Default |
+|---|---|---|---|---|
+| API | `apps/api/.env` | `apps/api/.env.example` | `PORT` | `3001` |
+| Web | `apps/web/.env.local` | `apps/web/.env.example` | `WEB_PORT` | `3000` |
 
 ```
-PORT=4000 pnpm --filter @ai-agent-house/api dev
+cp apps/api/.env.example apps/api/.env
+cp apps/web/.env.example apps/web/.env.local
 ```
 
-An invalid value stops the API with an error.
+- A value set in the shell wins over the file, for example `PORT=4000 pnpm --filter @ai-agent-house/api dev`.
+- The ports are independent: changing one app's port never moves the other, and a `PORT` set in the shell moves only the API.
+- Next.js cannot read `PORT` from a `.env` file, which is why the web app has its own `WEB_PORT`.
+- An invalid value stops the app with an error that names the setting.
+- Restart `pnpm dev` after changing a settings file.
+- Always start the apps with `pnpm`, so the right tools are on the path.
 
 Checks, all run from the repository root:
 

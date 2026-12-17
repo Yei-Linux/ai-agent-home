@@ -9,7 +9,7 @@ Read this when adding or changing routes. These conventions apply to every route
 - No verbs in paths. For an action that is not create, read, update or delete, use a sub-path: `POST /api/rooms/:roomId/archive`.
 - Nest at most two levels.
 
-The existing health check lives at `/health`. A planned change moves it under `/api`. Do not move it as a side effect of another task.
+The health check lives at `/api/health`. The prefix is applied in one place, when the routes are registered in `app.ts`, so a new route is declared without it and still ends up under `/api`.
 
 ## Methods and status codes
 

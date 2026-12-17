@@ -23,12 +23,12 @@ The web app and the API SHALL be separate workspace packages named `@ai-agent-ho
 - **THEN** it runs only in the API package
 
 ### Requirement: Start everything in development
-Running `pnpm dev` at the root SHALL start both apps. The web app SHALL be reachable at `http://localhost:3000` and the API at `http://localhost:3001`.
+Running `pnpm dev` at the root SHALL start both apps. By default the web app SHALL be reachable at `http://localhost:3000` and the API at `http://localhost:3001`. The port of each app can be changed independently, as the `environment-config` capability describes.
 
 #### Scenario: Development start
 - **WHEN** `pnpm dev` is run at the root
 - **THEN** `http://localhost:3000/` serves the home page
-- **AND** `http://localhost:3001/health` responds with `200` and `{"status":"ok"}`
+- **AND** `http://localhost:3001/api/health` responds with `200` and `{"status":"ok"}`
 
 ### Requirement: Run all tests
 Running `pnpm test` at the root SHALL run the tests of every app and exit with a non-zero code if any test fails.
