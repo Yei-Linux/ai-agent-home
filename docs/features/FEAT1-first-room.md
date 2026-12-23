@@ -65,12 +65,13 @@ Change name: `room-with-agents`
 A room page where the user sees three agents and chats with each one, with the answer streaming in and the conversation kept.
 
 ### Scope
-- A PostgreSQL database for development, in a Docker container, with migrations.
+- A PostgreSQL database for development, in a Docker container, with migrations written with Drizzle (see the decisions below).
 - A Room, owned by the fixed local user, with the access seam described above.
 - `AgentDefinition` as data, with the fields this slice needs: id, room, name, role, instructions and model (provider plus model). Limits come with later work.
-- Three agents created from data: topic researcher, scriptwriter and media planner, each with its instructions.
+- Three agents created from data: topic researcher, scriptwriter and media planner. Their instructions are written as files in the repository and a seed command stores them in the database.
 - Conversations and messages saved per agent and per room.
-- A chat route that streams the answer, using the AI SDK with Claude. The key is a variable in `apps/api/.env` and never reaches the browser.
+- A chat route that streams the answer, using the AI SDK with Claude. The key is the variable `ANTHROPIC_API_KEY`, read by the API only, and it never reaches the browser.
+- The browser reaches the API through the web app: Next.js forwards `/api/*` to the API, so the browser sees one origin and no CORS is needed.
 - The 2D interface: a room page with an agent list (name, role, status) and the chat of the selected agent.
 - The script structure described in the scriptwriter's instructions, as in section 7.
 
@@ -82,7 +83,7 @@ Accounts and login, the House, the 3D room, tools such as web search and scrapin
 - The user can chat with each agent, and the answer appears as it is generated.
 - Reloading the page keeps each conversation.
 - Access checks use "the current user", and a test shows that a room of another owner is not reachable.
-- A missing or invalid model key gives a clear error, and the key is never sent to the browser.
+- The API refuses to start without `ANTHROPIC_API_KEY`, with an error that names the variable and never prints its value, and the key is never sent to the browser.
 - Tests, lint and type check pass.
 
 ### Skills to follow
@@ -91,13 +92,21 @@ Accounts and login, the House, the 3D room, tools such as web search and scrapin
 ### Agents
 Proposed: `api-developer` for the API work, `web-developer` for the interface, and `code-reviewer` before archiving, because of the key handling and the access checks. The database setup and the integration stay in the main session. This is a good first real use of the agents.
 
-### Open questions (settled in the design of the change)
-- The ORM or query builder and the migration tool.
-- How the streaming reaches the browser: the AI SDK interface helpers or a plain event stream.
-- How the three agents are created: a migration, a seed script or definition files.
-- Where the agents' instructions live: the database or files.
-- The styling approach. Proposed: CSS Modules with the palette of the room (`ROOM-3D-OBJECTS.md`).
-- The name and the startup validation of the key variable.
+### Decisions
+
+Settled before proposing the change. The design of the change records each one with its alternatives and checks the details marked "verify".
+
+| Question | Decision | Notes |
+|---|---|---|
+| ORM and migrations | **Drizzle ORM** with `drizzle-kit` | The schema is written in TypeScript and migrations are SQL files. A repository interface wraps it. Free and open source. Verify the current license and versions. Alternatives: Prisma, Kysely |
+| How the streaming reaches the browser | **The AI SDK helpers**: `streamText` in the API and `useChat` in the web app | Matches the runtime choice, and a provider change does not touch the interface. Alternative: a plain event stream of our own |
+| How the three agents are created | **Definition files in the repository** and an explicit seed command (`pnpm db:seed`) that stores them in the database | Migrations hold only the schema |
+| Where the agents' instructions live | **Authored as files, run from the database** | Users will create agents later, and those live only in the database. The database is the source at runtime from the start |
+| Styling | **CSS Modules** with the palette of the room (`ROOM-3D-OBJECTS.md`) | Built into Next.js, no new dependency |
+| The model key | **`ANTHROPIC_API_KEY`**, required when the API starts | It is the name the Claude provider of the AI SDK reads by default. The error names the variable and never prints its value. Tests pass the configuration as a parameter, so they do not need it |
+| How the browser reaches the API | **Next.js forwards `/api/*` to the API** | Same origin for the browser, and simpler cookies when accounts arrive. Verify that the forwarding does not buffer the streaming. If it does, use CORS with a list of allowed origins |
+
+Still left for the design of the change: the table and column design, the exact shape of the messages stored, the name of the database variable (`DATABASE_URL`) and how the container is started, and the versions of every new dependency.
 
 ## 6. Slice 1, change 1B: the 3D room
 
