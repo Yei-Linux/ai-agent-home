@@ -14,7 +14,7 @@ The setup is complete: documentation, OpenSpec, skills, agents and a working sca
 
 The main path. Each step needs the one before it.
 
-Order: 3 (change `room-with-agents`), then 28 (change `room-3d-scene`, which needs 19, 20, 38 and the models noted in 36), then 5. Tasks 3 and 36 are already on the board.
+Order: 3 (change `room-with-agents`, done), then 28 (change `room-3d-scene`, which needs 19, 20, 38 and the models noted in 36), then 5. Task 36 is on the board.
 
 5. [ ] After slice 1 of `docs/features/FEAT1-first-room.md`, write the brief of slice 2 (agents working together), which brings in the research capability of `docs/features/FEAT2-room-content-research.md`, and adapt FEAT2 into slices. · Difficulty: Medium
 
@@ -79,11 +79,12 @@ brief (if big) -> /openspec-propose -> review -> decide agents -> /openspec-appl
   -> verify -> /openspec-archive-change -> commit -> update the board (TASKS.md)
 ```
 
-## Done (26)
+## Done (27)
 
 <details>
 <summary>Show the completed tasks</summary>
 
+- [x] Create and build the change `room-with-agents` (3): the database, rooms owned by a user, three agents as data, a streaming chat with Claude and the 2D room page. Archived on 2026-12-24.
 - [x] Write the product vision and architecture (`docs/APP.md`).
 - [x] Fix the Markdown formatting of `docs/APP.md` (headings, tables, code blocks).
 - [x] Write the first feature brief, Content Research (`docs/features/FEAT2-room-content-research.md`).

@@ -1,6 +1,6 @@
 # Feature 1: First room, the YouTube content room
 
-Status: Planning (no implementation yet)
+Status: Change 1A (`room-with-agents`) is built and archived. Change 1B (`room-3d-scene`) is not started.
 Written from an exploration session. Items marked "proposed" are defaults that still need confirming in the design of the change that uses them.
 
 ## 1. Goal

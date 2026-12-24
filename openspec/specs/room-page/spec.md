@@ -1,10 +1,10 @@
-# Spec Delta
+# room-page Specification
 
 ## Purpose
 
 Defines the 2D room page: the list of agents and the chat with the selected one. It is the accessible alternative to the 3D room and shows the same information from the same state.
 
-## ADDED Requirements
+## Requirements
 
 ### Requirement: The room page shows the agents
 The web app SHALL serve a page at `/room` for the current user's Room. It SHALL show the Room's name and a list of its agents, each with its name, its role and its status. The status SHALL be "Ready" or "Responding".
@@ -69,6 +69,13 @@ When the API cannot be reached or the answer fails, the page SHALL show a clear 
 #### Scenario: The model fails
 - **GIVEN** the API reports `MODEL_UNAVAILABLE`
 - **WHEN** the user sends a message
+- **THEN** the chat shows a message that the agent could not answer
+- **AND** the user's message is still visible
+- **AND** the send control is enabled again
+
+#### Scenario: The answer is cut off
+- **GIVEN** the API stops an answer before it finishes
+- **WHEN** the stream ends without a final answer
 - **THEN** the chat shows a message that the agent could not answer
 - **AND** the user's message is still visible
 - **AND** the send control is enabled again

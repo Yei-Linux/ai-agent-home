@@ -107,14 +107,27 @@ A message SHALL contain only text parts, and its text SHALL be at least 1 and at
 - **THEN** the response status is `400`
 
 ### Requirement: Model failures are reported without internals
-When the model provider fails, including when it rejects the key, the stream SHALL end with an error that has a generic message and the code `MODEL_UNAVAILABLE`. The user's message SHALL stay saved and no assistant message SHALL be saved. The error SHALL NOT contain the text of the provider's error.
+When the model provider fails, including when it rejects the key, the stream SHALL end with an error that carries only the code `MODEL_UNAVAILABLE`, so the client can show its own generic message. The user's message SHALL stay saved and no assistant message SHALL be saved. The error SHALL NOT contain the text of the provider's error.
 
 #### Scenario: The provider fails
 - **GIVEN** the model fails with an error that contains internal details
 - **WHEN** a client sends a message
-- **THEN** the client receives the code `MODEL_UNAVAILABLE` and a generic message
+- **THEN** the stream carries the code `MODEL_UNAVAILABLE` and no other text
 - **AND** the details of the provider error are not in the response
 - **AND** a later read of the conversation has the user's message and no assistant message for it
+
+#### Scenario: The model fails after part of the answer
+- **GIVEN** the model sends part of the answer and then fails
+- **WHEN** a client sends a message
+- **THEN** the stream carries the code `MODEL_UNAVAILABLE`
+- **AND** no assistant message is saved
+- **AND** the conversation accepts a new message afterwards
+
+#### Scenario: The answer takes too long
+- **GIVEN** the model does not finish within the fixed time limit for an answer
+- **WHEN** the limit is reached
+- **THEN** the API stops the answer and does not save it
+- **AND** the conversation accepts a new message afterwards
 
 #### Scenario: The provider rejects the key
 - **GIVEN** the provider rejects the configured key

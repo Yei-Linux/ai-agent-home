@@ -15,9 +15,8 @@ The board. Three states: **To do**, **In progress**, **Done**. Edit this file by
 
 ## In progress
 
-- [ ] Create the change `room-with-agents` (change 1A of `docs/features/FEAT1-first-room.md`): propose it from that document, review, decide the agents, apply, archive. A room page with three agents, a chat with streaming, a database, and the 2D interface. (3) · Difficulty: High
-
 ## Done
 
+- [x] Create the change `room-with-agents` (change 1A of `docs/features/FEAT1-first-room.md`): a room page with three agents, a streaming chat with Claude, a PostgreSQL database and the 2D interface. Archived on 2026-12-24. (3) · Difficulty: High
 - [x] Write the brief for `first-room`: `docs/features/FEAT1-first-room.md`, with the plan of slices and the two changes of slice 1. (2) · Difficulty: Medium
 - [x] Create the change `api-prefix-and-env-config`: move the health check to `/api/health`, and give each app its own `.env` with its own `PORT`. Small scope: describe it in the command, no brief needed. (1) · Difficulty: Medium

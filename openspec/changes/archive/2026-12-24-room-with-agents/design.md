@@ -115,12 +115,18 @@ All three agents use `claude-sonnet-5-5`: a strong writer at a cost that suits a
 
 ### 9. Streaming path
 
-The chat service validates and saves the user message first, then calls `streamText` with the agent's instructions as the system prompt and the agent's own messages as the history (converted with `convertToModelMessages`). The UI stream is built with `toUIMessageStream({ stream: result.stream, originalMessages, generateMessageId, onEnd, onError })` and sent as a Web `Response` from `createUIMessageStreamResponse`; the route copies its status and headers into the Fastify reply and sends its body as a Node stream.
+The chat service validates and saves the user message first, then calls `streamText` with the agent's instructions as the system prompt and the agent's own messages as the history (converted with `convertToModelMessages`). The UI stream is built with `toUIMessageStream({ stream: result.stream, generateMessageId, onError })` and sent as a Web `Response` from `createUIMessageStreamResponse`; the route copies its status and headers into the Fastify reply and sends its body as a Node stream. The response carries `content-type: text/event-stream`, `cache-control: no-cache`, `x-accel-buffering: no` and `x-vercel-ai-ui-message-stream: v1`, and the route keeps all of them, except that it sets `cache-control` to `no-cache, no-transform`. The `no-transform` is required: spike 1.2 showed that without it `next start` gzips the proxied stream and delivers it all at once at the end (see Risks).
 
-I checked the installed `ai@7.1.20` types: these functions and options exist (`toUIMessageStream` with `originalMessages`, `generateMessageId`, `onEnd`, `onError`; `createUIMessageStreamResponse`; `convertToModelMessages`; `validateUIMessages`; `result.stream`; `result.consumeStream()`). What I did not verify is the exact payload of `onEnd` and how it reports an aborted stream, so the first task is a short spike (tasks 1.x).
+Spike 1.1 (run against `ai@7.1.20` with `MockLanguageModelV4` and `simulateReadableStream` from `ai/test`) settled what the types alone did not:
 
-- **Errors in the stream:** `onError` returns the fixed string `MODEL_UNAVAILABLE`, never the provider's message. The server logs only the error's name and status code, never its message or body, because a provider could echo a header.
-- **Client leaves:** `result.consumeStream()` is called without awaiting, so the answer completes and `onEnd` saves it. A fixed output cap (`maxOutputTokens`, 8192) and a total time limit (`AbortSignal.timeout`, 120 seconds) bound the cost of an answer that nobody is reading.
+- **The answer is saved from `streamText`'s own `onEnd`, not from the `onEnd` of `toUIMessageStream`.** When the client disconnects, the UI stream's `onEnd` fires with `isCancelled: true`, `outcome: { status: "unknown" }` and no parts, even after `consumeStream()`. `streamText`'s `onEnd` still receives the whole `text` and the `finishReason`. The service builds the assistant message from them (one text part), with an id made before the call and also given to the UI stream through `generateMessageId`, so the client and the database use the same id.
+- **A failure never reaches `onEnd` of `streamText`.** Its `onError` is called, and nothing is saved. The UI stream carries `{"type":"error","errorText":"MODEL_UNAVAILABLE"}` when `toUIMessageStream` is given `onError: () => "MODEL_UNAVAILABLE"`.
+- **`streamText` must always be given its own `onError`.** Without it the SDK writes the raw error to `stderr` with `console.error`, and in the spike that line contained the test secret. With our `onError` the SDK writes nothing.
+- **Mock chunk shape:** `finishReason` is `{ unified, raw }` and `usage` is a nested object with `inputTokens` and `outputTokens` totals (see the spike's finish chunk, reproduced in the chat tests).
+- **Option names:** `maxOutputTokens`, `abortSignal` and `timeout` exist on `streamText`.
+
+- **Errors:** `onError` of `streamText` logs only the error's name and status code, never its message or body, because a provider could echo a header. `onError` of `toUIMessageStream` returns the fixed string `MODEL_UNAVAILABLE`.
+- **Client leaves:** `result.consumeStream()` is called without awaiting, so the answer completes and `streamText`'s `onEnd` saves it. A fixed output cap (`maxOutputTokens`, 4096) and a total time limit (`abortSignal: AbortSignal.timeout`, 120 seconds) bound the cost of an answer that nobody is reading.
 - **Busy guard:** a small in-memory set of conversation ids, behind an interface, makes a second message for the same conversation fail with `409 CONVERSATION_BUSY`. It is released when the answer ends, fails or aborts. It works for one process only (see Risks).
 - **Order of checks:** validation, room and agent lookup and the busy guard all run before the stream starts, so they return normal JSON errors. Only model failures use the stream's error.
 
@@ -161,17 +167,67 @@ A `compose.yaml` at the root defines one service, PostgreSQL, with a named volum
 
 `@ai-sdk/react` requires React 19.0.1, 19.1.2 or 19.2.1 or later; the web app is on 19.3.1. All three AI SDK packages require Node 22 or later, which is the project's version. Before each install, read the package's install scripts and run `pnpm audit`, as the security skill requires.
 
+### 13. Code style: classes, constructor injection, separate tests, no comments
+
+Decided after the first review of the code, which worked but was hard to read: 10% of the lines were comments, one method had 70 lines and 9 levels of nesting, and 22 of the 60 files in the API were tests next to the code.
+
+- **Services and repositories are classes** that receive their dependencies in the constructor. Pure helpers stay functions. The real objects are connected in one place (`server.ts`) in plain code.
+- **No comments.** Names and small methods carry the meaning. A reason that no name can say is written in this file, not in the code.
+- **Limits that a reviewer can check:** 25 lines per function or method, 3 levels of nesting for logic.
+- **Fixed values, pure helpers and schemas each have a file per module** (`<feature>.constants.ts`, `<feature>.helpers.ts`, `<feature>.schemas.ts`). No generic `utils.ts`.
+- **Tests live in `test/` at the root of each app,** mirroring `src/`, with the helpers in `test/support/`. Each spec scenario gets one test at the lowest layer that can show it, and the security and isolation tests stay.
+- The style is written with real code in `.claude/skills/node-api-practices/references/good-code-example.md` and `.claude/skills/nextjs-react-practices/references/good-code-example.md`, and `code-reviewer` checks against it.
+
+Reasons that used to be comments in the code, kept here because no name can say them:
+
+- A Room that does not exist and a Room of another owner raise the same error, so a caller cannot tell them apart.
+- Error messages are written in the error handler and never copied from the error, so SQL, paths, secrets or provider text cannot reach a client. An unexpected error logs only its name.
+- Only Fastify's own `FST_*` 4xx errors count as invalid input. A provider's 401 or 429 that reaches the handler is a 500.
+- A broken idle connection of the pool emits `error`. Without a listener Node ends the process, so the pool has one that logs only the name.
+- `getCurrentUserId` receives the request but reads nothing from it today. It is the seam where accounts will read the session.
+- `Secret` prints `[redacted]` everywhere, so a whole config object can be logged by mistake without leaking.
+- Messages are ordered by `seq`, and the server makes the ids, because a timestamp can tie and a client must not choose an id.
+- A conversation is created by insert-then-select, so two simultaneous requests create one conversation.
+- The seed replaces the seeded agents in place and never deletes other agents.
+- The `Database` type is the shared base (`PgDatabase`), so repositories run on `pg` in production and on PGlite in tests.
+- The AI SDK client ignores the server's `abort` chunk, so the web app turns it into an error with a fixed text (`failOnAbort`).
+- Next.js cannot read `PORT` from a `.env` file, so `scripts/dev.ts` passes the port with `-p`, and it starts Next with an argument array and no shell.
+- `/room` is `force-dynamic`, so building the web app never needs the API to be running.
+- The browser calls a same-origin `/api` path, and only the last message is sent, because the API keeps the history and assigns the stored ids.
+
+| Alternative | Why not |
+|---|---|
+| A dependency injection library (tsyringe, awilix, NestJS) | About a dozen objects to connect do not justify a container. It adds decorators or a registry and hides where each dependency comes from. Revisit with dozens of services. |
+| Keeping factory functions that return an object | Every method sits one level deeper, private methods cannot exist, and a long function has no natural place to be split. |
+| Tests next to the code | Common in TypeScript, but more than half of the files in a module were tests, which made the code harder to browse. |
+| `__tests__` folders inside each module | Cleaner than next to the code, but the tests are still inside the source tree. A mirrored `test/` folder separates them completely. |
+
 ## Risks / Trade-offs
 
-- **The AI SDK 7 details are only partly verified** (the `onEnd` payload, an aborted stream, the mock model helper) → a spike runs first and its result is written to this file before the rest is built.
-- **The Next.js rewrite may buffer the stream or cut a long answer** (its proxy has no documented timeout option, and gzip applies under `next start`) → a spike tests a slow stream through the rewrite in both `next dev` and `next start`. If it buffers or cuts, fall back to calling the API directly with CORS limited to a list of known origins, as the brief allows.
+- **The AI SDK writes raw errors to `stderr` by default and its UI-stream `onEnd` drops the answer when the client leaves** → both are covered by decision 9 (own `onError`, save from `streamText`'s `onEnd`) and by tests that use a key-shaped value in a provider error and a client that disconnects.
+- **The Next.js rewrite buffers a stream in production unless it is told not to transform it.** Spike 1.2 sent one chunk per second for 90 seconds through a rewrite and measured the arrival time of each chunk, with gzip requested like a browser does:
+
+  | Mode | Header from the API | Result |
+  |---|---|---|
+  | `next dev` | `no-cache` | 90 chunks, one per second, connection not cut |
+  | `next start` | `no-cache` | **all 90 chunks arrived together at the end**, with `Content-Encoding: gzip` |
+  | `next start` | `no-cache, no-transform` | 90 chunks, one per second, no compression, connection not cut |
+
+  → The chat route always sends `cache-control: no-cache, no-transform`, and a test asserts it. A check through `next start` is part of task 10.1, because `next dev` hides the problem. The CORS fallback is not needed, and the connection survived 90 seconds, so no proxy timeout was hit at that length. It was not tested beyond that; the output cap and the 120 second limit of decision 9 keep answers close to it.
 - **PGlite may not match PostgreSQL in some case** → the fallback in decision 2, and a rule that migrations use only standard SQL.
 - **No authentication.** Anyone who can reach the API acts as the local user → it is bound to loopback, and it needs a JSON content type, which a web page on another site cannot send without a CORS preflight that the API never allows. It must not be exposed beyond the machine before accounts exist.
+- **DNS rebinding gets past the loopback binding and the JSON content type** (found by the review). While `pnpm dev` runs, a malicious page can rebind its own hostname to `127.0.0.1`; its requests to the API (port 3001) or to the web app's rewrite (port 3000) then count as same-origin for the browser, need no preflight and can be read, so the page could read the conversations and spend the user's Anthropic credit. A `Host` check in the API would protect only port 3001, because the rewrite and the Next.js server would stay open, so it would be a partial fix that looks complete. **Accepted for now**, as a known property of a local development setup with no authentication. It must be closed before the API is reachable by anyone else or before accounts exist, with a `Host` allowlist in both servers and real authentication. Until then, do not run `pnpm dev` while visiting untrusted pages.
+- **A stalled model call is cut after 120 seconds.** The token cap of 4096 makes the limit unreachable for a model that is producing text (4096 tokens takes about 50 to 80 seconds at normal speeds), so it only fires for a stalled provider. The answer is then aborted, not saved, and the conversation is released. The UI stream ends with an `abort` chunk and no error, and the AI SDK client ignores that chunk (its `isAbort` flag is only true when the client's own controller fires), so the web app wraps each chat transport and turns an `abort` chunk into an error. The page then shows its generic message. Saving the partial text was considered and rejected: a half-answer that looks complete is worse than a retry.
+- **`API_URL` is read at two different times in production.** The rewrite is built during `next build`, while `/room` reads `API_URL` on every request. If the value differs between build and start, the browser and the server reach different APIs → the README says to set the same `API_URL` for both.
+- **Unknown routes answer with Fastify's default body,** not the `{ error: { code, message } }` envelope → inconsistent but harmless; a not-found handler is left for a follow-up.
+- **A refactor can break the page without breaking a test.** Making `RoomView` a Server Component, with `createTransport` as a default function prop passed down to a Client Component, made `/room` answer 500 in production ("Functions cannot be passed directly to Client Components"). Every jsdom test passed, because jsdom does not cross the server and client boundary. It was found by running the production build after the readability pass → the default of that seam now lives inside the client component, `nextjs-react-practices` states the rule, and running the real page (`next build` and `next start`) is part of the final checks of any change that touches components.
+- **A pool 'error' event used to crash the API** when the database restarted while a client was idle → the pool now has an error listener that logs only the error name.
 - **A provider error could echo a secret** → only the error's name and status code are logged, `onError` returns a fixed string, and a test uses a key-shaped test value that a fake model deliberately includes in its error.
 - **Costs.** Every message is a paid call, the whole history is sent each time, and nothing yet limits its length → a cap per message (10000 characters) and per answer, one answer at a time, and the history limit is left to the work on agent limits. A very long conversation will get slower and dearer.
 - **The busy guard lives in memory** → fine for one process; a second API instance would need a database lock. Noted for the move to production.
 - **Re-seeding replaces edits made to seeded agents in the database** → intended, and written in the README.
 - **A fixed local user hides a missing `users` table** → the owner column and the single `getCurrentUserId` place are the seam; the accounts change adds the table and the foreign key.
+- **`pnpm audit` reports one moderate finding in `esbuild <=0.24.2`, reached only through `drizzle-kit@0.31.11`.** The advisory is about esbuild's development server accepting requests from any website. `drizzle-kit` is a development tool that is never part of the API's production dependencies (the production audit is clean), and nothing in this project starts esbuild's server. Reviewed and accepted for now; revisit when `drizzle-kit` updates its esbuild.
 - **Port 5432 may already be in use on the contributor's machine** → the README says so; making the port configurable is left until it is needed.
 
 ## Migration Plan
