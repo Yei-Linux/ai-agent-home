@@ -19,6 +19,7 @@ The project is at the planning stage: no application code, stack or agent runtim
 - `openspec/config.yaml`: architecture and security constraints for every change.
 - `TASKS.md`: the board (To do, In progress, Done). Update it when a task changes state.
 - `docs/ROADMAP.md`: the long-term plan and the full list of tasks.
+- Task numbers are positions, consecutive across both files, and they are never cited in other documents (use the task name). To add or move a task, write `(new)` in its place and run `pnpm tasks:renumber`. Never invent "the next free number". `pnpm lint` fails if the numbering is wrong.
 
 ## Workflow (spec-driven)
 

@@ -1,27 +1,10 @@
 # Roadmap — AI Agent House
 
-Legend: `[x]` done, `[ ]` pending. Task numbers are ids: unique and stable, so other documents can refer to them. The completed tasks at the bottom are history and have no ids. Difficulty: **Small** is a quick job or decision, **Medium** is a work session, **High** is several sessions and usually needs a brief and an OpenSpec change.
+Legend: `[x]` done, `[ ]` pending. The number of a task is its position, consecutive across the board and this file. The completed tasks at the bottom are history and have no numbers. Difficulty: **Small** is a quick job or decision, **Medium** is a work session, **High** is several sessions and usually needs a brief and an OpenSpec change.
 
 This is the long-term plan. The board with what is being done now is [`TASKS.md`](../TASKS.md).
 
-The pending tasks were renumbered on 2026-12-24 so that their ids run without gaps, from 5 to 40. Ids 1 to 3 belong to finished tasks and did not change. From now on ids are stable again: a new task takes the next free number.
-
-<details>
-<summary>Old ids to new ids, to read older commits and documents</summary>
-
-| Old | New | Old | New | Old | New | Old | New |
-|---|---|---|---|---|---|---|---|
-| 5 | 5 | 14 | 21 | 23 | 28 | 32 | 36 |
-| 6 | 13 | 15 | 22 | 24 | 29 | 33 | 37 |
-| 7 | 14 | 16 | 23 | 25 | 30 | 34 | 38 |
-| 8 | 15 | 17 | 24 | 26 | 31 | 35 | 39 |
-| 9 | 16 | 18 | 25 | 27 | 32 | 36 | 9 |
-| 10 | 17 | 19 | 6 | 28 | 8 | 37 | 40 |
-| 11 | 18 | 20 | 7 | 29 | 33 | 38 | 10 |
-| 12 | 19 | 21 | 26 | 30 | 34 | 39 | 11 |
-| 13 | 20 | 22 | 27 | 31 | 35 | 40 | 12 |
-
-</details>
+Numbering: the finished tasks of `TASKS.md` come first, then In progress, To do and the tasks of this file in the order they appear. To add or move a task, write `new` instead of its number (`new. [ ] ...`), in the place where it belongs, and run `pnpm tasks:renumber`. `pnpm lint` fails if the numbers are not consecutive. Do not cite task numbers in other documents: use the name of the task.
 
 How it works: a task lives in exactly one place. When you decide to start a task from this file, cut it from here and paste it into **To do** in `TASKS.md`. Finished tasks stay in `TASKS.md` under **Done**. The completed tasks listed at the bottom of this file are the history up to now.
 
@@ -33,7 +16,7 @@ The setup is complete: documentation, OpenSpec, skills, agents and a working sca
 
 The main path. Each step needs the one before it.
 
-Order: 3 (change `room-with-agents`, done), then 8 (change `room-3d-scene`, which needs 6, 7, 10 and the models noted in 9), then 5. Tasks 5, 6, 7, 8, 9 and 10 are on the board.
+Order: change `room-with-agents` (done), then `room-3d-scene`, then `room-walkthrough` (walking through the room in first person), then the brief of slice 2. The decisions and notes they need are on the board.
 
 
 Decisions that wait for their moment. Do not decide them early.
@@ -61,7 +44,7 @@ Independent from app development, so it can be done at any time. See `.claude/sk
 
 The 3D room is the second change of slice 1 of `docs/features/FEAT1-first-room.md`. It starts after change `room-with-agents` is built. The art tasks can be done earlier, in parallel.
 
-Tasks 29 to 32 are results of the build script (task 28). Check them after running it.
+The tasks that follow the asset build script (normalize the objects, reduce the window, compress, add the anchor nodes) are results of it. Check them after running it.
 
 26. [ ] Generate or provide the remaining objects: floor texture, city skyline image, and any missing items. · Difficulty: Small
 27. [ ] Regenerate objects that came out wrong and check each against the design (desk needs two legs and rounded edges). · Difficulty: Medium
@@ -73,16 +56,16 @@ Tasks 29 to 32 are results of the build script (task 28). Check them after runni
 
 ## Lane D: project housekeeping
 
-Do these when convenient. Tasks 35 and 36 happen naturally during `first-room`.
+Do these when convenient. The tasks about verifying the agent definitions and testing each skill and agent happen naturally during `first-room`.
 
 33. [ ] Apply the pending updates from section 9 of `docs/features/FEAT2-room-content-research.md` to `docs/APP.md` (it still refers to `use-cases.md`, which no longer exists). · Difficulty: Small
 34. [ ] Decide the language of OpenSpec artifacts (currently English) and confirm it in `config.yaml`. · Difficulty: Small
-35. [ ] Verify the agent definitions work in Claude Code. Do it together with task 36. · Difficulty: Small
+35. [ ] Verify the agent definitions work in Claude Code. Do it together with the task that tests each skill and agent on a real task. · Difficulty: Small
 36. [ ] Test each skill and agent on a real task and adjust them (they were written without running them). · Difficulty: Medium
 37. [ ] Turn this project into a reusable template repository (see section 9 of `docs/AI-WORKFLOW.md`). · Difficulty: Medium
 38. [ ] Later, once there is more code: evaluate `deterministify` (CodelyTV/agent-harness) to turn conventions into automatic lint rules. First candidates from `node-api-practices`: a service must not import Fastify, and a module must not import another module's internal files (only its `index.ts`). · Difficulty: Medium
 39. [ ] Decide the commit trailer format (the skill's format with the model and effort, or Claude Code's default). · Difficulty: Small
-40. [ ] Update `docs/features/FEAT2-room-content-research.md` and section 8.5 of `docs/APP.md` with the YouTube room: media generation and video editing are later slices, and the voice is still undecided. Do it together with task 33. · Difficulty: Small
+40. [ ] Update `docs/features/FEAT2-room-content-research.md` and section 8.5 of `docs/APP.md` with the YouTube room: media generation and video editing are later slices, and the voice is still undecided. Do it together with the task that applies the pending updates of FEAT2 to `docs/APP.md`. · Difficulty: Small
 
 ## Routine for every change
 

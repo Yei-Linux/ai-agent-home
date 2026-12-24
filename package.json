@@ -17,8 +17,8 @@
   },
   "scripts": {
     "dev": "pnpm -r --parallel dev",
-    "test": "pnpm -r test",
-    "lint": "eslint .",
+    "test": "pnpm -r test && node --test \"scripts/*.test.mjs\"",
+    "lint": "eslint . && node scripts/tasks.mjs check",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "typecheck": "pnpm -r typecheck",
@@ -27,6 +27,8 @@
     "db:destroy": "docker compose down -v",
     "db:migrate": "pnpm --filter @ai-agent-house/api db:migrate",
     "db:generate": "pnpm --filter @ai-agent-house/api db:generate",
-    "db:seed": "pnpm --filter @ai-agent-house/api db:seed"
+    "db:seed": "pnpm --filter @ai-agent-house/api db:seed",
+    "tasks:check": "node scripts/tasks.mjs check",
+    "tasks:renumber": "node scripts/tasks.mjs renumber"
   }
 }

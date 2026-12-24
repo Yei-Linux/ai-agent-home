@@ -1,6 +1,6 @@
 # Feature 1: First room, the YouTube content room
 
-Status: Change 1A (`room-with-agents`) is built and archived. Change 1B (`room-3d-scene`) is not started.
+Status: Change 1A (`room-with-agents`) is built and archived. Change 1B (`room-3d-scene`) is not started, and change 1C (`room-walkthrough`) comes after it.
 Written from an exploration session. Items marked "proposed" are defaults that still need confirming in the design of the change that uses them.
 
 ## 1. Goal
@@ -41,14 +41,14 @@ Slice 1 has only the first three agents as text agents (the third one plans the 
 - **The script has a fixed structure** (segments with time, text and kind of media), so later agents can read it without reinterpreting it.
 - **One local user, no login.** A seam keeps accounts easy to add: the data stores who owns each room, and access checks use "the current user", which returns a fixed local user for now.
 - **Claude is the only model provider in slice 1.** An agent stores its model as provider plus model, so adding GPT or Gemini later is a data change and a new key.
-- **The 3D room is part of slice 1**, as a second change. Characters are static for now.
+- **The 3D room is part of slice 1**, in two changes: a static scene with a fixed camera (1B), and then walking through it in first person (1C). Characters are static for now.
 - **Order of the whole feature:** the room with agents, then accounts, then the House.
 
 ## 4. Slices
 
 | Slice | What | Notes |
 |---|---|---|
-| **1** | **Room with three agents** | Two changes: 1A (backend and 2D) and 1B (the 3D room). Detailed below |
+| **1** | **Room with three agents** | Three changes: 1A (backend and 2D), 1B (the 3D room with a fixed camera) and 1C (walking through it in first person). Detailed below |
 | 2 | Agents working together | A first workflow where the output of one agent feeds the next. The research capability of FEAT2 arrives here |
 | 3 | Accounts | Sign up, login, rooms owned by each user, isolation enforced |
 | 4 | House | A place that lists and creates several rooms |
@@ -118,13 +118,13 @@ Show the same room in 3D, like `assets/design.webp`, with the three agents as st
 ### Scope
 - The asset build script (glTF Transform): normalize, optimize, write to `apps/web/public/models/`, and the manifest. See the `3d-asset-pipeline` skill.
 - The room layout as data: three workstations, wall display, sofa, coffee table, lamp, shelves, window, sign and speaker.
-- The scene with a fixed camera. The floor is a plain color and the city behind the window a simple background.
+- The scene with a fixed camera, an overview like the reference image. The floor is a plain color and the city behind the window a simple background.
 - Three static characters, one per agent. Appearance (shirt color, hair) is configuration, and the Greek parts are hidden.
 - A click on a character or its desk selects the agent in the same state the 2D interface uses.
 - The 2D interface stays as the accessible alternative, and the page works without WebGL.
 
 ### Out of scope
-Animations, free camera, Workspace components on the screens (they show a placeholder), baked lighting, the floor texture and the city image, and sound.
+Animations, a free camera and walking (change 1C), Workspace components on the screens (they show a placeholder), baked lighting, the floor texture and the city image, and sound.
 
 ### Done when
 - The room renders with the objects and the three characters placed like the reference image.
@@ -141,11 +141,43 @@ Proposed: `web-developer` for the scene. The asset script and the integration st
 
 ### Open questions
 - How to seat the static characters. A: standing next to the desk. B: seated by code, rotating each part at its joint (proposed, it matches how a Lego figure sits and works with the current files). C: fix the characters in Blender first.
-- Fixed or free camera (task 6). Proposed: fixed.
-- How the scene connects to the Workspace (task 7). In this slice only the selection exists.
+- The camera is decided: fixed in this change, and first-person walking in change 1C.
+- How the scene connects to the Workspace. In this slice only the selection exists.
 - The front and the real size of each model, needed by the manifest.
 - Draco or meshopt compression.
 - Adding `three`, `@react-three/fiber` (v9 for React 19) and `@react-three/drei`, recorded in the design.
+
+### Change 1C: walking through the room
+
+Change name: `room-walkthrough` (proposed). It starts after change 1B is archived.
+
+**Goal.** Walk through the whole office in first person, like a video game, and talk to an agent by pointing at it.
+
+**Scope**
+- A first-person camera at eye height (about 1.6 m), moved with the keyboard (WASD) and the mouse, and with a joystick on touch screens.
+- Collisions with the walls and the furniture, from simple boxes built from the real size of each model, with no physics library.
+- A crosshair at the center: pointing at an agent or a screen and clicking, or pressing a key when close, selects the agent and opens its chat. The pointer is released while the chat is open.
+- The rest of the room built in code (the other walls, the ceiling and a door), with simple indoor lighting.
+- Comfort settings: a slow walking speed (about 1.4 m/s), a moderate field of view, no head bob by default, and respect for reduced motion.
+- The 2D interface stays as the full accessible alternative, and as the fallback without WebGL.
+
+**Out of scope.** Animations, Workspace components on the screens (they show a placeholder), running and jumping, sound, and more than one person in the room.
+
+**Done when**
+- The whole room can be walked without crossing a wall or a piece of furniture.
+- Pointing at an agent and clicking, or pressing the key when close, opens its chat.
+- It can be used on a phone-sized screen with the touch joystick.
+- The draw calls and triangle count are measured and recorded.
+- The movement and collision logic is made of pure functions with tests. Lint and type check pass.
+
+**Depends on.** Change 1B, the notes of each model with its real size, and the common scale between characters and objects.
+
+**Skills and agents.** `r3f-3d-scene`, `nextjs-react-practices`, `clean-code-typescript` and `testing-practices`. Proposed agent: `web-developer`.
+
+**Open questions**
+- Whether the walk starts from the overview with a button, or is the default view.
+- The interaction key and the distance at which an agent can be reached.
+- How the collision boxes are built from the manifest, and how the touch joystick works.
 
 ## 7. The script structure
 
@@ -168,18 +200,19 @@ MediaPlan {
 
 ## 8. What the user prepares for change 1B
 
-These are art tasks and decisions. They are independent of the code, so they can be done while change 1A is built. The ids are the task ids of `TASKS.md` and `docs/ROADMAP.md`.
+These are art tasks and decisions. They are independent of the code, so they can be done while change 1A is built. These are tasks of the board and of the roadmap.
 
-| What | Id | Needed? |
-|---|---|---|
-| Look at each model and note its front and its real size in meters | 9 | **Yes** |
-| Decide how to seat the characters | 10 | Yes |
-| Decide the camera and the link to the Workspace | 6, 7 | Yes |
-| Back up the originals and the `.blend` files | 17 | Recommended |
-| Regenerate what came out wrong, such as the desk with two legs | 27 | Only if it is still wrong |
-| Floor texture and city image | 26 | No, a plain color is used at first |
-| Remove the Greek parts and give the male character hair | 20, 21 | No, the parts can be hidden by code |
-| Fix pivots and hierarchy in Blender | 18, 19 | Only for option C |
+| What | Needed? |
+|---|---|
+| Look at each model and note its front and its real size in meters | **Yes** |
+| Decide how to seat the characters | Yes |
+| Decide the link to the Workspace (the camera is decided) | Yes |
+| Decide the common scale between characters and objects | For change 1C |
+| Back up the originals and the `.blend` files | Recommended |
+| Regenerate what came out wrong, such as the desk with two legs | Only if it is still wrong |
+| Floor texture and city image | No, a plain color is used at first |
+| Remove the Greek parts and give the male character hair | No, the parts can be hidden by code |
+| Fix pivots and hierarchy in Blender | Only for option C |
 
 ## 9. Risks and notes
 

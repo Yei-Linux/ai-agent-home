@@ -108,7 +108,7 @@ This is a guide. Other folders are fine when the work calls for them, if they fo
 
 ## Camera
 
-- The camera is fixed or limited, as decided in the design. Do not add free exploration without a change that decides it.
+- The camera is fixed in change `room-3d-scene`. First-person walking is a separate change (`room-walkthrough`). Do not add camera movement to a change that does not decide it.
 - Limit rotation and zoom so the room never shows empty space. Move between the overview and a focused screen with smooth damping.
 
 ## Lighting and color
@@ -140,7 +140,7 @@ Do not choose these, and do not add a new dependency, without the change's `desi
 
 - `three`, `@react-three/fiber`, `@react-three/drei`, `@types/three`. None is installed yet.
 - Any helper library: state, post-processing, physics, a camera library, an animation library, performance tooling.
-- Fixed camera versus free exploration.
+- The control scheme and the interaction key of the first-person walk (change `room-walkthrough`).
 - Draco versus meshopt compression.
 
 ## Testing
