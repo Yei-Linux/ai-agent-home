@@ -1,0 +1,7 @@
+{
+  "key": "topic-researcher",
+  "position": 1,
+  "name": "Researcher",
+  "role": "Topic researcher",
+  "model": { "provider": "anthropic", "name": "claude-sonnet-5-5" }
+}

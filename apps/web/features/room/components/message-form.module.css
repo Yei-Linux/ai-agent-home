@@ -1,0 +1,36 @@
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.label {
+  font-weight: 700;
+}
+
+.input {
+  padding: 0.5rem;
+  border: 2px solid var(--color-chair-gray);
+  border-radius: 0.5rem;
+  font: inherit;
+  resize: vertical;
+}
+
+.send {
+  align-self: flex-start;
+  padding: 0.5rem 1.5rem;
+  border: 2px solid var(--color-screen-dark-teal);
+  border-radius: 0.5rem;
+  background: var(--color-screen-dark-teal);
+  color: var(--color-desk-off-white);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.send:disabled {
+  border-color: var(--color-wall-shadow);
+  background: var(--color-wall-shadow);
+  color: var(--color-chair-gray);
+  cursor: not-allowed;
+}

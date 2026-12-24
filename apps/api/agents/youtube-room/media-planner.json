@@ -1,0 +1,7 @@
+{
+  "key": "media-planner",
+  "position": 3,
+  "name": "Planner",
+  "role": "Media planner",
+  "model": { "provider": "anthropic", "name": "claude-sonnet-5-5" }
+}

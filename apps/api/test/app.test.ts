@@ -1,7 +1,7 @@
 import type { FastifyInstance } from "fastify";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 
-import { buildServer } from "./app";
+import { buildServer } from "../src/app";
 
 describe("GET /api/health", () => {
   let app: FastifyInstance;

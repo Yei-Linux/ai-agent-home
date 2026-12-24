@@ -4,7 +4,7 @@ import { join } from "node:path";
 
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 
-import { loadEnvFileIfPresent } from "./env-file";
+import { loadEnvFileIfPresent } from "../src/env-file";
 
 const FROM_FILE = "ENV_FILE_TEST_FROM_FILE";
 const IN_BOTH = "ENV_FILE_TEST_IN_BOTH";

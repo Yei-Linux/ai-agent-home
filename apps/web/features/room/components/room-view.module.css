@@ -1,0 +1,9 @@
+.room {
+  max-width: 64rem;
+  margin: 0 auto;
+  padding: 1.5rem;
+}
+
+.title {
+  margin: 0 0 1.5rem;
+}

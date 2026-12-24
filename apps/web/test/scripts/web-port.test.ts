@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { WebPortError, resolveWebPort } from "./web-port";
+import { WebPortError, resolveWebPort } from "../../scripts/web-port";
 
 describe("resolveWebPort", () => {
   it("uses port 3000 when WEB_PORT is not set", () => {

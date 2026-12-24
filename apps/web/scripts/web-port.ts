@@ -9,10 +9,6 @@ export class WebPortError extends Error {
   }
 }
 
-/**
- * Reads the web app's port from `WEB_PORT`. It ignores `PORT` on purpose: Next.js reads `PORT` by itself,
- * and a `PORT` set for another app must not move the web app.
- */
 export function resolveWebPort(env: Readonly<Record<string, string | undefined>>): number {
   const raw = env.WEB_PORT;
   if (raw === undefined) {

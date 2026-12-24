@@ -1,0 +1,29 @@
+:root {
+  --color-wall-cream: #f1e6d6;
+  --color-wall-shadow: #d9c7b0;
+  --color-floor-honey: #d9a56b;
+  --color-desk-off-white: #f3ebdd;
+  --color-chair-gray: #4a4f52;
+  --color-screen-dark-teal: #2e5e66;
+  --color-screen-cyan: #5cc8c8;
+  --color-cushion-mustard: #d9a441;
+  --color-error-text: #8a2d1f;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  color: var(--color-chair-gray);
+  background: var(--color-wall-cream);
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-screen-dark-teal);
+  outline-offset: 2px;
+}

@@ -4,6 +4,11 @@ import { defineConfig, globalIgnores } from "eslint/config";
 import tseslint from "typescript-eslint";
 
 const webFiles = ["apps/web/**/*.{js,jsx,mjs,ts,tsx}"];
+const sourceFiles = [
+  "apps/api/src/**/*.ts",
+  "apps/web/{app,features,lib,scripts}/**/*.{ts,tsx}",
+  "apps/web/next.config.ts",
+];
 
 export default defineConfig([
   globalIgnores([
@@ -16,7 +21,19 @@ export default defineConfig([
   ]),
   js.configs.recommended,
   tseslint.configs.recommended,
-  // Next.js rules apply only to the web app.
+  {
+    rules: {
+      "@typescript-eslint/no-unused-vars": ["error", { argsIgnorePattern: "^_" }],
+    },
+  },
+  {
+    files: sourceFiles,
+    rules: {
+      "max-lines-per-function": ["error", { max: 25, skipBlankLines: true, skipComments: true }],
+      "max-depth": ["error", 3],
+      "max-nested-callbacks": ["error", 3],
+    },
+  },
   ...nextVitals.map((config) => ({
     ...config,
     files: webFiles,

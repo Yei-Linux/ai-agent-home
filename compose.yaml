@@ -1,0 +1,25 @@
+# Development database. Start it with `pnpm db:up`.
+# The credentials are development-only values. They are safe to commit because the
+# port is published on the loopback interface only, so no other machine can connect.
+name: ai-agent-house
+
+services:
+  db:
+    image: postgres:18
+    ports:
+      - "127.0.0.1:5432:5432"
+    environment:
+      POSTGRES_USER: agent_house
+      POSTGRES_PASSWORD: agent_house
+      POSTGRES_DB: agent_house
+    volumes:
+      # PostgreSQL 18 images keep the data under /var/lib/postgresql, not .../data.
+      - db-data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U agent_house -d agent_house"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+volumes:
+  db-data:
