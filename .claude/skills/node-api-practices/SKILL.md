@@ -37,7 +37,8 @@ src/
 │       ├── <feature>.repository.ts
 │       ├── <feature>.schemas.ts
 │       ├── <feature>.types.ts
-│       └── <feature>.*.test.ts
+│       ├── <feature>.constants.ts
+│       └── <feature>.helpers.ts
 ├── plugins/          Fastify plugins used across modules
 ├── shared/           small code used by several modules
 └── db/               connection and migrations, once a database exists
@@ -56,7 +57,8 @@ This is a guide. Other folders are fine when the work calls for them, if they fo
 | `*.repository.ts` | Data access: an interface plus its implementation, mapping rows to domain types | Business rules |
 | `*.schemas.ts` | Validation schemas for requests and responses | Logic |
 | `*.types.ts` | Domain types and data shapes | Runtime logic |
-| `*.test.ts` | Tests, next to the file they cover | |
+| `*.constants.ts` | Limits, codes, paths and other fixed values of the module | Logic |
+| `*.helpers.ts` | Pure functions the module's files share | State, or anything used by other modules (that goes in `shared/`) |
 
 Outside modules:
 
@@ -84,7 +86,9 @@ When a module is small, merge the controller into the routes file. Split it when
 6. Register the module in `app.ts`.
 7. Run test, lint, typecheck and format check.
 
-Naming: `<feature>.<role>.ts`, lowercase. Use `import type` for types. Tests sit next to their file.
+Naming: `<feature>.<role>.ts`, lowercase. Use `import type` for types. Tests do not sit next to the code: they live in `apps/api/test/`, which mirrors `src/`, and the test helpers in `apps/api/test/support/`.
+
+Style: services and repositories are classes that receive their dependencies in the constructor, with no dependency injection library. Pure helpers are functions. The style, with real code, is in `references/good-code-example.md`. The structure of a module is in `references/example-module.md`.
 
 ## Keep it simple
 

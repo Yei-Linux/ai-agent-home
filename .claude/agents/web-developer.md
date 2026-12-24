@@ -15,6 +15,7 @@ Before starting:
 
 Skills to follow (read each `SKILL.md` before writing code):
 - `.claude/skills/clean-code-typescript/SKILL.md`
+- `.claude/skills/nextjs-react-practices/references/good-code-example.md`: the code style for the web app, with real examples. Follow it.
 - `.claude/skills/design-patterns-solid/SKILL.md`
 - `.claude/skills/nextjs-react-practices/SKILL.md`
 - `.claude/skills/r3f-3d-scene/SKILL.md` for any 3D work

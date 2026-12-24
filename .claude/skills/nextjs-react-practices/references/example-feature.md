@@ -1,201 +1,210 @@
-# Example feature: rooms
+# Example feature: room
 
-Read this before writing a new feature. It shows the shape, not the final code: adapt it to the stack and the decisions in the change's `design.md`. The validation library, the styling approach and how the session is handled are not decided yet, so the example uses hand-written validation and no styling.
+Read this before writing a new feature. It shows the **structure**: which files a feature has and what each one holds. The code is the real `room` feature of `apps/web`. For the **style** of the code (no comments, components of 25 lines or fewer, state in hooks, constants and helpers in files), read `good-code-example.md` in this folder. Adapt both to the change's `design.md`.
 
-Imports use the `@/` path alias. It is not configured yet. The first change that needs it must add it to `tsconfig.json` and to the Vitest config, or use relative imports.
+Imports are relative. The `@/` path alias is not configured. The first change that needs it must add it to `tsconfig.json` and to the Vitest config.
 
 ## Files
 
 ```
-app/rooms/[roomId]/
-├── page.tsx
-├── loading.tsx
-└── error.tsx
-features/rooms/
-├── index.ts
-├── types.ts
-├── schemas.ts
-├── api.ts
-└── components/
-    ├── room-summary.tsx
-    └── room-summary.test.tsx
-lib/
-├── env.ts
-└── api-client.ts
+apps/web/
+├── app/room/
+│   └── page.tsx
+├── features/room/
+│   ├── index.ts
+│   ├── api.ts
+│   ├── types.ts
+│   ├── constants.ts
+│   ├── helpers.ts
+│   ├── components/
+│   │   ├── room-view.tsx
+│   │   ├── agent-chat.tsx
+│   │   ├── message-list.tsx
+│   │   ├── message-form.tsx
+│   │   └── room-notice.tsx
+│   └── hooks/
+│       ├── use-agent-chat.ts
+│       └── use-message-draft.ts
+├── lib/
+│   ├── api-client.ts
+│   ├── api-constants.ts
+│   ├── api-errors.ts
+│   ├── api-parsers.ts
+│   ├── api-paths.ts
+│   └── api-types.ts
+└── test/
+    ├── app/room/page.test.tsx
+    ├── features/room/components/room-view.test.tsx
+    ├── lib/api-client.test.ts
+    └── support/fake-transport.ts
 ```
 
-## lib/env.ts
-
-Reads and validates the environment once. Server-only values are never exposed to the browser.
-
-```ts
-function requireEnv(name: string): string {
-  const value = process.env[name];
-  if (!value) {
-    throw new Error(`Missing environment variable ${name}`);
-  }
-  return value;
-}
-
-export const env = {
-  API_URL: requireEnv("API_URL"),
-};
-```
+Every component has its own CSS Module next to it. The tests are not next to the code: they mirror the source under `test/`, and the fakes they share are in `test/support/`.
 
 ## lib/api-client.ts
 
-The only place that knows the base URL and how API errors look.
+The only place that knows the base URL and how API errors look. A class, because it is a service with dependencies: the base URL, `fetch` and the timeout come in through the constructor, so a test can pass a fake.
 
 ```ts
-import { env } from "./env";
-
-export class ApiError extends Error {
+export class ApiClient implements RoomReader {
   constructor(
-    readonly status: number,
-    readonly code: string,
-    message: string,
-  ) {
-    super(message);
-    this.name = "ApiError";
-  }
-}
+    private readonly baseUrl: string,
+    private readonly fetchFn: typeof fetch = fetch,
+    private readonly timeoutMs: number = API_TIMEOUT_MS,
+  ) {}
 
-export async function apiGet<T>(path: string, parse: (data: unknown) => T): Promise<T> {
-  // User-specific data is not cached. Caching is decided per route in the design.
-  const response = await fetch(`${env.API_URL}${path}`, { cache: "no-store" });
-
-  if (!response.ok) {
-    const body = await response.json().catch(() => null);
-    throw new ApiError(
-      response.status,
-      body?.error?.code ?? "UNKNOWN",
-      body?.error?.message ?? "Request failed",
-    );
+  listRooms(): Promise<Room[]> {
+    return this.getItems(ROOMS_PATH, parseRoom);
   }
 
-  return parse(await response.json());
-}
-```
-
-Forwarding the user's session to the API depends on the authentication change. Do not invent it here.
-
-## features/rooms/types.ts
-
-```ts
-export interface Room {
-  id: string;
-  name: string;
-  createdAt: string;
-}
-```
-
-## features/rooms/schemas.ts
-
-Data from the API is checked before it is used.
-
-```ts
-import type { Room } from "./types";
-
-export function parseRoom(data: unknown): Room {
-  if (
-    typeof data !== "object" ||
-    data === null ||
-    typeof (data as Room).id !== "string" ||
-    typeof (data as Room).name !== "string" ||
-    typeof (data as Room).createdAt !== "string"
-  ) {
-    throw new Error("Unexpected room response from the API");
+  private async getItems<T>(path: string, parse: (item: unknown) => T | undefined): Promise<T[]> {
+    const response = await this.get(path);
+    const items = await readItems(response);
+    return items.map((item) => this.parseOrFail(parse, item));
   }
-  return data as Room;
+
+  private async get(path: string): Promise<Response> {
+    const response = await this.send(path);
+    if (response.status !== API_OK_STATUS) {
+      throw new ApiRequestError(`${API_ERROR_STATUS} ${response.status}`);
+    }
+    return response;
+  }
 }
 ```
 
-Replace this with the validation library chosen in the design, when there is one.
+Each public method is one line, and the steps (`get`, `send`, `parseOrFail`) are private methods with one job. The error texts and the timeout are in `api-constants.ts`, the paths in `api-paths.ts`, and `ApiRequestError` in `api-errors.ts`. Forwarding the user's session to the API depends on the authentication change: do not invent it here.
 
-## features/rooms/api.ts
+## lib/api-parsers.ts
 
-Typed calls for the feature. Pages and hooks use these, never `fetch` directly.
+Data from the API is checked before it is used. Small functions, one per shape, and a parser returns `undefined` when the data is not what it expects.
 
 ```ts
-import { apiGet } from "@/lib/api-client";
-
-import { parseRoom } from "./schemas";
-import type { Room } from "./types";
-
-export function getRoom(roomId: string): Promise<Room> {
-  return apiGet(`/api/rooms/${encodeURIComponent(roomId)}`, parseRoom);
+export function parseRoom(value: unknown): Room | undefined {
+  if (!isRecord(value) || typeof value.id !== "string" || typeof value.name !== "string") {
+    return undefined;
+  }
+  return { id: value.id, name: value.name };
 }
 ```
 
-## features/rooms/components/room-summary.tsx
+Replace this with a validation library if the design adds one.
 
-Presentational. It receives data as props and fetches nothing. It is a Server Component, so it has no `"use client"`.
+## features/room/api.ts
 
-```tsx
-import type { Room } from "../types";
-
-export function RoomSummary({ room }: { room: Room }) {
-  return (
-    <section aria-labelledby="room-name">
-      <h1 id="room-name">{room.name}</h1>
-      <p>Created on {new Date(room.createdAt).toLocaleDateString("en")}</p>
-    </section>
-  );
-}
-```
-
-## features/rooms/index.ts
-
-What the rest of the app may import.
+The feature's calls to the API: the transport the chat uses, and the loading of the room. The steps of loading are small named functions, and a failure of the API becomes a state of the page, not an exception.
 
 ```ts
-export { getRoom } from "./api";
-export { RoomSummary } from "./components/room-summary";
-export type { Room } from "./types";
-```
+async function readFirstRoom(reader: RoomReader): Promise<LoadedRoom> {
+  const [room] = await reader.listRooms();
+  if (!room) {
+    return { status: "empty" };
+  }
+  const agents = await reader.listAgents(room.id);
+  const agentIds = agents.map((agent) => agent.id);
+  const messages = await readMessagesByAgent(reader, room.id, agentIds);
+  return { status: "ready", room, agents, messages };
+}
 
-## app/rooms/[roomId]/page.tsx
-
-Thin: fetch, handle not found, compose. In current Next.js, `params` is a promise.
-
-```tsx
-import { notFound } from "next/navigation";
-
-import { ApiError } from "@/lib/api-client";
-import { getRoom, RoomSummary } from "@/features/rooms";
-
-export default async function RoomPage({ params }: { params: Promise<{ roomId: string }> }) {
-  const { roomId } = await params;
-
+export async function loadRoom(reader: RoomReader): Promise<LoadedRoom> {
   try {
-    const room = await getRoom(roomId);
-    return <RoomSummary room={room} />;
+    return await readFirstRoom(reader);
   } catch (error) {
-    if (error instanceof ApiError && error.status === 404) {
-      notFound();
+    if (error instanceof ApiRequestError) {
+      return { status: "unavailable" };
     }
     throw error;
   }
 }
 ```
 
-## app/rooms/[roomId]/loading.tsx and error.tsx
+`loadRoom` receives the `RoomReader` interface, not the class, so a page test passes a few lines of fake.
 
-Every route that loads data has a loading state and an error state.
+## features/room/types.ts
+
+States are a discriminated union, not several optional fields.
+
+```ts
+export type LoadedRoom =
+  | { status: "ready"; room: Room; agents: Agent[]; messages: Record<string, UIMessage[]> }
+  | { status: "empty" }
+  | { status: "unavailable" };
+```
+
+## features/room/components/room-view.tsx
+
+Presentational: it receives data as props and fetches nothing. It composes smaller components, and a name says what each condition means (`hasAgents`).
+
+```tsx
+export function RoomView({ room, agents, initialMessages, createTransport = createAgentTransport }: RoomViewProps) {
+  const hasAgents = agents.length > 0;
+
+  return (
+    <main className={styles.room}>
+      <h1 className={styles.title}>{room.name}</h1>
+      {hasAgents ? (
+        <AgentWorkspace
+          roomId={room.id}
+          agents={agents}
+          initialMessages={initialMessages}
+          createTransport={createTransport}
+        />
+      ) : (
+        <p>{NO_AGENTS_TEXT}</p>
+      )}
+    </main>
+  );
+}
+```
+
+`RoomView` is a Server Component, so it has no `"use client"`. The components that use state or events (`AgentChat`, `MessageForm`) do, and they are the smallest that need it. Its optional `createTransport` prop only reaches the client as `undefined`: the default lives inside the client component, because a Server Component cannot pass a function to a Client Component. The chat itself is the model of how a component, its hooks and its pieces are split: see `good-code-example.md`.
+
+## features/room/index.ts
+
+What the rest of the app may import.
+
+```ts
+export { loadRoom } from "./api";
+export { RoomNotice } from "./components/room-notice";
+export { RoomView } from "./components/room-view";
+```
+
+## app/room/page.tsx
+
+Thin: load, handle the states that have no room, compose. It reads the API on every request, so building the app never needs the API to be running.
+
+```tsx
+export const dynamic = "force-dynamic";
+
+export default async function RoomPage() {
+  const loaded = await loadRoom(getApiClient());
+
+  if (loaded.status !== "ready") {
+    return <RoomNotice kind={loaded.status} />;
+  }
+  return <RoomView room={loaded.room} agents={loaded.agents} initialMessages={loaded.messages} />;
+}
+```
+
+In the current Next.js, `params` and `searchParams` are promises: a route with a dynamic segment awaits them (`const { roomId } = await params;`).
+
+## loading.tsx and error.tsx
+
+A route that loads data and shows no state of its own also has a loading state and an error state. The room page handles its states itself with `RoomNotice`, so it has neither. A new route usually needs both.
 
 ```tsx
 export default function Loading() {
-  return <p role="status">Loading room...</p>;
+  return <p role="status">Loading...</p>;
 }
 ```
 
 ```tsx
 "use client";
 
-export default function RoomError({ reset }: { error: Error; reset: () => void }) {
+export default function RouteError({ reset }: { error: Error; reset: () => void }) {
   return (
     <div role="alert">
-      <p>We could not load this room.</p>
+      <p>We could not load this page.</p>
       <button type="button" onClick={reset}>
         Try again
       </button>
@@ -204,36 +213,35 @@ export default function RoomError({ reset }: { error: Error; reset: () => void }
 }
 ```
 
-`error.tsx` is a client component because it has an event handler. It is the only reason for `"use client"` here, and it is as small as it can be. The error message is generic on purpose: do not show internal details to the user.
+`error.tsx` is a client component because it has an event handler, which is the only reason for `"use client"` there. The message is generic on purpose: never show internal details to the user.
 
-## features/rooms/components/room-summary.test.tsx
+## Tests
 
-Test behavior through roles and visible text.
+Test behavior through roles and visible text, in `test/`, mirroring the source. The client is faked through the `RoomReader` interface or a fake `fetch`, never the network.
 
 ```tsx
-import { cleanup, render, screen } from "@testing-library/react";
-import { afterEach, describe, expect, it } from "vitest";
-
-import { RoomSummary } from "./room-summary";
-
-afterEach(cleanup);
-
-describe("RoomSummary", () => {
-  it("shows the room name as the main heading", () => {
-    render(<RoomSummary room={{ id: "r1", name: "Chess", createdAt: "2026-12-01T10:00:00Z" }} />);
-
-    expect(screen.getByRole("heading", { level: 1 }).textContent).toBe("Chess");
+it("shows that the Room could not be loaded when the API answers an error", async () => {
+  client.current = fakeClient({
+    listRooms: async () => {
+      throw new ApiRequestError("The API answered with status 500");
+    },
   });
+
+  await renderPage();
+
+  expect(screen.getByRole("alert").textContent).toContain("The Room could not be loaded");
+  expect(screen.queryByText(/status 500/)).toBeNull();
 });
 ```
 
-The page is async and thin, so it is not unit tested. Test the components and the hooks. A page is checked by running the app.
+A page is thin and its states are tested through the feature. Test the components and the hooks. Check the route by running the app.
 
 ## What to copy from this example
 
-- The route only fetches and composes. The work lives in `features/`.
-- One API client in `lib/`, one `api.ts` per feature, and validation of what comes back.
-- Presentational components that receive props, with `"use client"` only where it is needed.
-- Loading, error and not-found states for every route that loads data.
-- Generic user-facing error messages, with no internal details.
-- Semantic HTML and tests through roles.
+- The route only loads and composes. The work lives in `features/`.
+- One API client in `lib/`, a class with its dependencies in the constructor, and validation of what comes back.
+- States as a discriminated union, and a failure of the API turned into a state of the page.
+- Presentational components that receive props, with `"use client"` only where a file needs it.
+- Fixed texts and limits in `constants.ts`, never as literals in a component.
+- Loading, error and empty states for every route that loads data, with generic messages.
+- Semantic HTML and tests through roles, in `test/`.

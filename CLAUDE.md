@@ -37,6 +37,15 @@ All functional work goes through OpenSpec: `/openspec-propose`, review the artif
 
 The full list is in `openspec/config.yaml`.
 
+## Code style
+
+Before writing code read the style example of the app you work in: `.claude/skills/node-api-practices/references/good-code-example.md` for `apps/api`, or `.claude/skills/nextjs-react-practices/references/good-code-example.md` for `apps/web`. In short:
+
+- No comments. Names and structure explain the code. A reason no name can say goes to the change's `design.md`.
+- Functions of 25 lines or fewer and at most 3 levels of nesting.
+- Services and repositories are classes with constructor injection and no injection library. Constants, helpers and schemas live in their own files per module.
+- Tests live in each app's `test/` folder, mirroring `src/`, never next to the code.
+
 ## Folders
 
 - `docs/`: documentation.

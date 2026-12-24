@@ -38,7 +38,8 @@ few    end-to-end tests  critical user paths only
 
 ## Vitest
 
-- Tests are `*.test.ts` or `*.test.tsx`, next to the code they cover. Run them with `pnpm test`.
+- Tests are `*.test.ts` or `*.test.tsx`, in the app's `test/` folder, which mirrors `src/` (or the app's source folders). Test helpers go in `test/support/`. A test file is named after the file it covers. Run them with `pnpm test`.
+- Write one test per spec scenario at the lowest layer that can show it. Do not repeat the same check in the service, the route and the repository. Always keep the security and isolation tests.
 - Pass dependencies in and use plain fakes. Use `vi.fn()` for spies. Use `vi.mock` only for a module boundary you cannot inject.
 - Control time with fake timers. Never wait with a real `sleep` or a fixed `setTimeout`. In component tests, wait for the thing to appear with `findBy` queries.
 - Use `it.each` for a table of similar cases.

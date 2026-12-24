@@ -16,6 +16,7 @@ Skills to follow (read each `SKILL.md` before reviewing):
 - `.claude/skills/security-baseline/SKILL.md`
 - `.claude/skills/design-patterns-solid/SKILL.md`
 - `.claude/skills/clean-code-typescript/SKILL.md`
+- `.claude/skills/node-api-practices/references/good-code-example.md` and `.claude/skills/nextjs-react-practices/references/good-code-example.md`: the code style the project wants. Review `apps/api` against the first and `apps/web` against the second.
 - `.claude/skills/node-api-practices/SKILL.md` and `.claude/skills/nextjs-react-practices/SKILL.md`, according to the code under review.
 
 Check, in this order:
@@ -23,7 +24,8 @@ Check, in this order:
 2. Security: rooms isolated, external content treated as untrusted, secrets not exposed, tool calls validated.
 3. Architecture: no domain logic in the Core, no direct manipulation of UI by agents.
 4. Correctness: edge cases, error handling, regressions.
-5. Tests: are the important paths covered?
-6. Consistency with the conventions and the surrounding code.
+5. Tests: are the important paths covered, and are they in the app's `test/` folder, without repeating the same check in several layers?
+6. Readability, checked against the reference example: no comments, functions of 25 lines or fewer, logic at most 3 levels deep, constants and helpers in their own module files, services and repositories as classes with constructor injection.
+7. Consistency with the conventions and the surrounding code.
 
 Report findings ordered by severity. For each one give the file and line, what is wrong, and a concrete failure scenario. Say plainly if you found nothing. Do not pad the report with style nitpicks.

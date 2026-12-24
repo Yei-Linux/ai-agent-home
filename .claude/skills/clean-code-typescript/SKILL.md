@@ -7,6 +7,8 @@ description: Clean, readable and safe TypeScript at the language level: types, f
 
 This skill is about the language. For how to structure the API or the web app, see `node-api-practices` and `nextjs-react-practices`. For module and interface design, see `design-patterns-solid`.
 
+**Before writing or changing code, read the style example of the app you work in:** `.claude/skills/node-api-practices/references/good-code-example.md` for `apps/api`, or `.claude/skills/nextjs-react-practices/references/good-code-example.md` for `apps/web`. The rules for both apps are summarized below. It shows the style this project wants with real code, as pairs of what to avoid and what to prefer. Where an older example in another skill differs from it, this reference wins.
+
 Match the surrounding code first. If it conflicts with this skill, follow the surrounding code and flag the conflict.
 
 ## Types
@@ -24,7 +26,7 @@ Match the surrounding code first. If it conflicts with this skill, follow the su
 ## Functions and modules
 
 - One reason to change per function and per module. If you need "and" to describe it, split it.
-- Keep functions short and use early returns instead of deep nesting.
+- Keep functions to 25 lines or fewer, and logic to 3 levels of nesting or fewer. Use early returns instead of deep nesting. A callback longer than one line becomes a named method.
 - Prefer pure functions. Keep side effects at the edges.
 - Take an options object when a function has more than three parameters. Do not pass boolean flags that change what a function does. Write two functions.
 - Use named exports. Use a default export only where the framework requires it, such as Next.js pages and layouts.
@@ -34,10 +36,10 @@ Match the surrounding code first. If it conflicts with this skill, follow the su
 ## Naming
 
 - `camelCase` for variables and functions, `PascalCase` for types, classes and components, `UPPER_SNAKE_CASE` for constants. File names are in kebab-case.
-- Name things by what they mean, not how they work. No abbreviations, and no `data`, `info` or `util`.
+- Name things by what they mean, not how they work. No abbreviations, and no `data`, `info` or `util`. Do not create a generic `utils.ts`: name a helper file for what it does.
 - Booleans read as a question: `isActive`, `hasAccess`, `canEdit`.
 - No magic numbers or strings. Give them a name.
-- Comments explain why, never what. If a comment explains what, rename or restructure.
+- Write no comments. The code explains itself through names and structure. If you feel the need to comment, rename or split instead. A reason that no name can express goes to the change's `design.md`, not to the file.
 
 ## Async code
 
@@ -60,4 +62,7 @@ Match the surrounding code first. If it conflicts with this skill, follow the su
 - Is every promise awaited or handled?
 - Are errors and edge cases handled, not ignored?
 - Did you add only what the task asked for?
+- Are there any comments left in the files you touched? Remove them.
+- Is every function 25 lines or fewer, with logic at most 3 levels deep?
+- Are constants, limits and paths in the module's `<feature>.constants.ts`, and pure helpers in `<feature>.helpers.ts`?
 - Did the formatter, the linter and the type check pass?

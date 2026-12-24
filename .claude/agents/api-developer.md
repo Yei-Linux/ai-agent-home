@@ -14,6 +14,7 @@ Before starting:
 
 Skills to follow (read each `SKILL.md` before writing code):
 - `.claude/skills/clean-code-typescript/SKILL.md`
+- `.claude/skills/node-api-practices/references/good-code-example.md`: the code style for the API, with real examples. Follow it.
 - `.claude/skills/design-patterns-solid/SKILL.md`
 - `.claude/skills/node-api-practices/SKILL.md`
 - `.claude/skills/security-baseline/SKILL.md`

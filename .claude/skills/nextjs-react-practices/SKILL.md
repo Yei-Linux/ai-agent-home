@@ -61,7 +61,7 @@ This is a guide. Other folders are fine when the work calls for them, if they fo
 | `components/` | Generic UI (button, dialog, layout pieces) | Anything about a feature |
 | `lib/` | API client, validated env, small helpers with specific names | A catch-all `utils` |
 
-Naming: files in kebab-case (`room-card.tsx`), components in PascalCase, hooks start with `use`. Tests sit next to their file (`room-card.test.tsx`).
+Naming: files in kebab-case (`room-card.tsx`), components in PascalCase, hooks start with `use`. Tests live in `apps/web/test/`, which mirrors the source folders (`test/features/room/room-card.test.tsx`), not next to the component. Read `references/good-code-example.md` for the code style: no comments, components of 25 lines or fewer, state in hooks and little nesting.
 
 ## Dependency rules
 
@@ -87,7 +87,7 @@ Naming: files in kebab-case (`room-card.tsx`), components in PascalCase, hooks s
 - `params`, `searchParams`, `cookies()` and `headers()` are async in this Next.js version. Await them.
 - `ref` is a normal prop and context is rendered as `<Context value>`. Do not use `forwardRef` or `.Provider` in new code.
 - Fetch data in Server Components. Start independent requests together to avoid waterfalls.
-- A client component receives data as props whenever it can.
+- A client component receives data as props whenever it can. Props that cross from a Server Component to a Client Component must be serializable: never a function. A seam that tests replace (a transport factory, a clock) takes its default inside the client component, and the server component only forwards it when it is given. A jsdom test does not cross that boundary, so check it by running the page.
 - Never put secrets in client code. Only values meant to be public may use the public env prefix.
 - Load heavy client-only code (the 3D scene, editors) with dynamic imports so it does not slow the first page.
 - Treat data from the API, agents or any external source as untrusted. Never render it as raw HTML.
@@ -117,11 +117,11 @@ Naming: files in kebab-case (`room-card.tsx`), components in PascalCase, hooks s
 
 ## Keep it simple
 
-- A component does one job. Split a component that passes roughly 150 lines.
+- A component does one job. Keep a component to 25 lines, and split it into components or a hook when it grows.
 - Props are the contract: typed, few and clear. Prefer composition over many boolean flags.
 - Memoize only after measuring a problem. Do not add `useMemo`, `useCallback` or `React.memo` by default.
 - Do not abstract before the third repetition.
-- Comments explain why, not what.
+- No comments. Names and structure explain the code.
 
 ## Decisions you do not make alone
 
