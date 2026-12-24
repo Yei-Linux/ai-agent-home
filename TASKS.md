@@ -11,11 +11,11 @@ The board. Three states: **To do**, **In progress**, **Done**. Edit this file by
 
 ## To do
 
-- [ ] Create the change `room-with-agents` (change 1A of `docs/features/FEAT1-first-room.md`): propose it from that document, review, decide the agents, apply, archive. A room page with three agents, a chat with streaming, a database, and the 2D interface. (3) · Difficulty: High
 - [ ] Look at each 3D model and note its front and its real size in meters, for the manifest of the 3D room (see section 8 of `docs/features/FEAT1-first-room.md`). (36) · Difficulty: Medium
 
 ## In progress
 
+- [ ] Create the change `room-with-agents` (change 1A of `docs/features/FEAT1-first-room.md`): propose it from that document, review, decide the agents, apply, archive. A room page with three agents, a chat with streaming, a database, and the 2D interface. (3) · Difficulty: High
 
 ## Done
 
