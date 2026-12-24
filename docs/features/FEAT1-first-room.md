@@ -141,8 +141,8 @@ Proposed: `web-developer` for the scene. The asset script and the integration st
 
 ### Open questions
 - How to seat the static characters. A: standing next to the desk. B: seated by code, rotating each part at its joint (proposed, it matches how a Lego figure sits and works with the current files). C: fix the characters in Blender first.
-- Fixed or free camera (roadmap task 19). Proposed: fixed.
-- How the scene connects to the Workspace (task 20). In this slice only the selection exists.
+- Fixed or free camera (task 6). Proposed: fixed.
+- How the scene connects to the Workspace (task 7). In this slice only the selection exists.
 - The front and the real size of each model, needed by the manifest.
 - Draco or meshopt compression.
 - Adding `three`, `@react-three/fiber` (v9 for React 19) and `@react-three/drei`, recorded in the design.
@@ -168,18 +168,18 @@ MediaPlan {
 
 ## 8. What the user prepares for change 1B
 
-These are art tasks and decisions. They are independent of the code, so they can be done while change 1A is built. The ids are the roadmap ones.
+These are art tasks and decisions. They are independent of the code, so they can be done while change 1A is built. The ids are the task ids of `TASKS.md` and `docs/ROADMAP.md`.
 
 | What | Id | Needed? |
 |---|---|---|
-| Look at each model and note its front and its real size in meters | 36 | **Yes** |
-| Decide how to seat the characters | 38 | Yes |
-| Decide the camera and the link to the Workspace | 19, 20 | Yes |
-| Back up the originals and the `.blend` files | 10 | Recommended |
-| Regenerate what came out wrong, such as the desk with two legs | 22 | Only if it is still wrong |
-| Floor texture and city image | 21 | No, a plain color is used at first |
-| Remove the Greek parts and give the male character hair | 13, 14 | No, the parts can be hidden by code |
-| Fix pivots and hierarchy in Blender | 11, 12 | Only for option C |
+| Look at each model and note its front and its real size in meters | 9 | **Yes** |
+| Decide how to seat the characters | 10 | Yes |
+| Decide the camera and the link to the Workspace | 6, 7 | Yes |
+| Back up the originals and the `.blend` files | 17 | Recommended |
+| Regenerate what came out wrong, such as the desk with two legs | 27 | Only if it is still wrong |
+| Floor texture and city image | 26 | No, a plain color is used at first |
+| Remove the Greek parts and give the male character hair | 20, 21 | No, the parts can be hidden by code |
+| Fix pivots and hierarchy in Blender | 18, 19 | Only for option C |
 
 ## 9. Risks and notes
 

@@ -26,7 +26,7 @@ Blender work (scripts in tools/blender/)
 
 - It does not depend on the web code. It can be done at any time, in parallel with development.
 - The scene does not wait for it. The first 3D change can show the current static characters, and the animated ones replace them later, because the names, clips and skeleton are already fixed here.
-- It is tracked in `docs/ROADMAP.md` (tasks 11 to 17). It changes no product behavior, so it does not need an OpenSpec change.
+- It is tracked in `docs/ROADMAP.md` (tasks 18 to 24). It changes no product behavior, so it does not need an OpenSpec change.
 
 ## Skeleton
 
