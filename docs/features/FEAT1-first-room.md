@@ -140,10 +140,10 @@ Animations, a free camera and walking (change 1C), Workspace components on the s
 Proposed: `web-developer` for the scene. The asset script and the integration stay in the main session.
 
 ### Open questions
-- How to seat the static characters. A: standing next to the desk. B: seated by code, rotating each part at its joint (proposed, it matches how a Lego figure sits and works with the current files). C: fix the characters in Blender first.
+- The seating is decided: the characters are seated by code, rotating each part at its joint when the model loads, with no change to the files. Animated characters from Blender replace them later.
 - The camera is decided: fixed in this change, and first-person walking in change 1C.
-- How the scene connects to the Workspace. In this slice only the selection exists.
-- The front and the real size of each model, needed by the manifest.
+- The link to the Workspace is decided: the screens are named surfaces that show a placeholder, and the Workspace connects to them later without touching the scene.
+- The front and the real size of each model are noted in `ROOM-3D-OBJECTS.md`, for the manifest.
 - Draco or meshopt compression.
 - Adding `three`, `@react-three/fiber` (v9 for React 19) and `@react-three/drei`, recorded in the design.
 
@@ -204,9 +204,7 @@ These are art tasks and decisions. They are independent of the code, so they can
 
 | What | Needed? |
 |---|---|
-| Look at each model and note its front and its real size in meters | **Yes** |
-| Decide how to seat the characters | Yes |
-| Decide the link to the Workspace (the camera is decided) | Yes |
+| Look at each model and note its front and its real size in meters | Done, in `ROOM-3D-OBJECTS.md` |
 | Decide the common scale between characters and objects | For change 1C |
 | Back up the originals and the `.blend` files | Recommended |
 | Regenerate what came out wrong, such as the desk with two legs | Only if it is still wrong |

@@ -151,6 +151,34 @@ To keep generated objects on palette, add the color to the prompt in words (for 
 
 ---
 
+## Front and real size
+
+Decided from the preview sheets made by `tools/blender/` and confirmed by the project owner on 2026-12-25. They are the values for the manifest of the 3D room.
+
+- **Front in the file** is the side that has to face the room. The scene wants the front of every object to face `+Z`.
+- **Turn to face +Z** is the rotation around the vertical axis that does it. A positive turn is counter-clockwise seen from above.
+- **Real size** is width × height × depth in meters, seen from the front. One real-world measurement is chosen for each object and the other two follow from the proportions of the model, so a desk that is 1.80 m wide is 0.65 m high.
+- The origin of every file is at its center today. The build script moves it to the center of the base.
+
+| Model | Front in the file | Turn to face +Z | Real size (m) | Notes |
+|---|---|---|---|---|
+| `structure/arched-window.glb` | `+X`, the side of the room | -90° | 1.39 × 1.60 × 0.85 | The outer rail is on the `-X` side, so the depth includes it. It has 1.47 million triangles and weighs 44 MB, so it must be simplified |
+| `work-area/desk.glb` | `+Z`, the hollow side where a person sits | 0° | 1.80 × 0.65 × 1.01 | |
+| `work-area/office-chair.glb` | `+X`, where the seat opens | -90° | 0.72 × 1.05 × 0.68 | |
+| `work-area/cuverd-monitor.glb` | `+X`, the glass | -90° | 0.60 × 0.60 × 0.22 | |
+| `work-area/keyboard.glb` | `+X`, the side of the space bar | -90° | 0.44 × 0.08 × 0.26 | |
+| `work-area/mouse.glb` | `+X`, the end with the scroll wheel | -90° | 0.07 × 0.05 × 0.11 | |
+| `work-area/wall-display.glb` | `+X`, the glass | -90° | 1.20 × 0.77 × 0.54 | The arms are on the `-X` side, against the wall |
+| `lounge-area/sofa.glb` | `+X`, where the seat opens | -90° | 1.70 × 0.87 × 0.91 | |
+| `lounge-area/cofee-table.glb` | None, it is symmetric | 0° | 1.10 × 0.35 × 0.61 | The long side is the width |
+| `lounge-area/mustard.glb` | None, it is symmetric | 0° | 0.45 × 0.36 × 0.45 | A cushion |
+| `lounge-area/teal.glb` | None, it is symmetric | 0° | 0.45 × 0.42 × 0.45 | A cushion |
+| `lounge-area/floor-lamp.glb` | None, it is almost symmetric | 0° | 0.74 × 1.50 × 0.74 | |
+| `decor/floating-shelf.glb` | `+Z`, the side away from its wall bracket | 0° | 0.80 × 0.19 × 0.27 | The bracket is on the `-Z` side |
+| `decor/neon-sign.glb` | `+X`, the side that reads "AI" | -90° | 0.60 × 0.49 × 0.13 | |
+| `decor/wall-speaker.glb` | `+X`, the grille | -90° | 0.25 × 0.30 × 0.29 | |
+| `characters/lego_base_male.glb` and `lego_base_female.glb` | `+Z`, the side with the eyes and the smile | 0° | About 1.07 m high | Their final scale is decided with the common scale between characters and objects |
+
 ## Tips
 
 - Generate the object alone on a plain background. Do not ask for a whole room.
